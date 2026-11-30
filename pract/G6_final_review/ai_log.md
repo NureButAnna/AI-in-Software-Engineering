@@ -17,8 +17,6 @@
 4. [Порожні стани ST/MSG](#4-порожні-стани-stmsg)
 5. [QA-перевірка за Screen Contracts G3](#5-qa-перевірка-за-screen-contracts-g3)
 6. [Створення Review Report і Defect Log](#6-створення-review-report-і-defect-log)
-7. [Експорт поточної розмови](#7-експорт-поточної-розмови)
-8. [Перелік скріншотів і вихідних файлів](#8-перелік-скріншотів-і-вихідних-файлів)
 
 ---
 
@@ -191,52 +189,3 @@
 
 ---
 
-## 7. Експорт поточної розмови
-
-### Користувач
-
-> оформи наш з тобоц цей чат у форматі md та додай посилання на цей чат
-
-### Асистент — виконання
-
-Підготовлено цей Markdown-файл і пакет вкладень. Поле реального Share URL залишене для вставлення користувачем, бо в доступному контексті **немає перевіреної адреси саме цієї розмови**.
-
----
-
-## 8. Перелік скріншотів і вихідних файлів
-
-### 8.1 Візуальні докази
-
-| ID | Зміст | Шлях у пакеті |
-|---|---|---|
-| E01 | S-03 — Огляд | [`E01_S03_overview.png`](images/E01_S03_overview.png) |
-| E02 | S-04 — Справи | [`E02_S04_cases.png`](images/E02_S04_cases.png) |
-| E03 | S-06 — Документи | [`E03_S06_documents.png`](images/E03_S06_documents.png) |
-| E04 | S-08 — Установи | [`E04_S08_institutions.png`](images/E04_S08_institutions.png) |
-| E05 | S-09 — Нагадування | [`E05_S09_reminders.png`](images/E05_S09_reminders.png) |
-| E06 | S-09 — повторний кадр | [`E06_S09_reminders_repeat.png`](images/E06_S09_reminders_repeat.png) |
-| E07 | S-04 з M-01 | [`E07_S04_M01.png`](images/E07_S04_M01.png) |
-| E08 | M-01 — Форма справи | [`E08_M01_case.png`](images/E08_M01_case.png) |
-| E09 | M-02 — Форма документа | [`E09_M02_document.png`](images/E09_M02_document.png) |
-| E10 | M-03 — Форма установи | [`E10_M03_institution.png`](images/E10_M03_institution.png) |
-| E11 | M-04 — Форма нагадування | [`E11_M04_reminder.png`](images/E11_M04_reminder.png) |
-| E12 | S-06 з M-02 | [`E12_S06_M02.png`](images/E12_S06_M02.png) |
-| E13 | S-08 з M-03 | [`E13_S08_M03.png`](images/E13_S08_M03.png) |
-| E14 | S-09 з M-04 | [`E14_S09_M04.png`](images/E14_S09_M04.png) |
-| E15 | Чотири порожні стани | [`E15_empty_states.png`](images/E15_empty_states.png) |
-
-### 8.2 Джерельні документи
-
-- [`PaperTrail_Screen_Contracts_G3(1).docx`](<sources/PaperTrail_Screen_Contracts_G3(1).docx>) — контракт екранів, станів, modal і компонентів Release MVP (статус PROPOSED).
-- [`Quality Assurance Plan - draft.docx`](<sources/Quality Assurance Plan - draft.docx>) — документ Ecofy, який був надісланий на початку діалогу.
-
-### 8.3 Як користуватися архівом
-
-1. Розпакуйте ZIP **зі збереженням структури папок**.
-2. Відкрийте `PaperTrail_Chat_Archive.md` у VS Code, GitHub або будь-якому Markdown-переглядачі.
-3. Вставте реальне URL-посилання на цей чат у розділ «Посилання на цю розмову».
-4. Використовуйте докази E01–E15 для повторної перевірки UI. **Не інтерпретуйте цей Markdown як доказ виконання інтерактивних дій.**
-
----
-
-*Кінець архіву розмови.*
