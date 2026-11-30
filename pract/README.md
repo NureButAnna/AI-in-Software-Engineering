@@ -17,7 +17,7 @@
 |---|---|
 | Макет і прототип Figma | https://www.figma.com/design/HBZmaat1xvGIfdwLuLHdNA/PaperTrail?node-id=0-1&t=rzR2Rw7jtymGxSwy-1 |
 | Відеозвіт для захисту | https://youtu.be/aacaOCsww0Q |
-| Короткий звіт |  |
+| Короткий звіт | `pract1-2.txt`  |
  
 **Інструменти:** ChatGPT, Gemini, Claude, Figma Starter (Figma Agent).
  
