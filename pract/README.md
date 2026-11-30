@@ -19,7 +19,7 @@
 | Відеозвіт для захисту | https://youtu.be/aacaOCsww0Q |
 | Короткий звіт |  |
  
-**Інструменти:** ChatGPT, Gemini, Figma Starter (Figma Agent). Платні тарифи не використовувались.
+**Інструменти:** ChatGPT, Gemini, Claude, Figma Starter (Figma Agent).
  
 ---
  
