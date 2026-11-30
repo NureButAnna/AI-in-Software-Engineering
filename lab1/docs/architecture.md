@@ -1,5 +1,6 @@
-### Модель сутностей(Mermaind-текст)
+### Модель сутностей (Mermaid)
 
+```mermaid
 classDiagram
     class CaseStatus {
         <<enumeration>>
@@ -94,6 +95,7 @@ classDiagram
     cases "1" --> "0..*" case_institutions
     institutions "1" --> "0..*" case_institutions
     reminders "0..*" --> "0..1" cases
+```
 	
 ### Схема відповідальностей
 
