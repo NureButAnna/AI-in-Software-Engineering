@@ -45,7 +45,7 @@
 | `G3_screen_contracts/` | G3 | Screen Contracts: поля, controls, умови доступності, порожні та помилкові стани; матриця прав; таблиця Traceability «вимога → екран → тест». |
 | `G4_plan_review/` | G4 | Звіт рецензента: покриття AC, знайдені проблеми плану, рішення READY / NOT READY, `ai_log` |
 | `G5_figma_brief/` | G5 | `05_Figma_Brief_v1.1.md` — самодостатній англомовний brief, який прикріплювався до Figma Agent, `ai_log` |
-| `F1-F2_figma/` | F1, F2 | `figma_link.md`; `.fig`-знімок `Wireframe_v1` і фінальна версія `Wireframe_v2`; звіти Agent після генерації та корекції; `desion_log`, `change_report`, `unresolved_list`, `ai_log` |
+| `F1-F2_figma/` | F1, F2 | `figma_link.md`; `.fig`-знімок `Wireframe_v1`, `Wireframe_v2` і фінальна версія `Wireframe_v3`; звіти Agent після генерації та корекції; `desion_log`, `change_report`, `unresolved_list`, `ai_log` |
 | `P1_prototype/` | P1 | Протокол проходження прототипу в режимі Present; ручні тести; результати мінітесту з одногрупником. |
 | `G6_final_review/` | G6 | Фінальний Review Report: що підтверджено скриншотами, що частково, що неможливо перевірити макетом, `ai_log`|
 | `video/` | — | Посилання на відеозвіт. |
