@@ -124,4 +124,4 @@
 | Матриця простежуваності | [`traceability.csv`](traceability.csv) |
 | Рев'ю і журнал змін | [`review_log.docx`](review_log.docx), [`change_log.md`](change_log.md) |
 | AI-журнал | [`ai-log.md`](ai-log.md) |
-| Версія для здавання | тег `lab01-spec` |
+| Версія для здавання | a6fa90090378c570a2f61be35282439364320408 |
