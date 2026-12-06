@@ -77,6 +77,8 @@ def _normalize_email(value: str) -> str:
     value = value.strip().lower()
     if not value:
         raise ValueError("Email не може бути порожнім")
+    if len(value) > 254:
+        raise ValueError("Email не може перевищувати 254 символи")
     if not _EMAIL_RE.fullmatch(value):
         raise ValueError("Некоректний формат email")
     return value
@@ -90,12 +92,16 @@ def _new_password(value: str) -> str:
         raise ValueError("Пароль не може бути порожнім або лише з пробілів")
     if len(value) < 8:
         raise ValueError("Пароль має містити щонайменше 8 символів")
+    if len(value) > 128:
+        raise ValueError("Пароль не може перевищувати 128 символів")
     return value
 
 
 def _login_password(value: str) -> str:
     if not value.strip():
         raise ValueError("Пароль не може бути порожнім або лише з пробілів")
+    if len(value) > 128:
+        raise ValueError("Пароль не може перевищувати 128 символів")
     return value
 
 
@@ -124,6 +130,8 @@ def _non_empty_trimmed(value: str) -> str:
     value = value.strip()
     if not value:
         raise ValueError("Назва не може бути порожньою")
+    if len(value) > 200:
+        raise ValueError("Назва не може перевищувати 200 символів")
     return value
 
 

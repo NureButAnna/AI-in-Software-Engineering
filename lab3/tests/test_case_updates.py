@@ -10,14 +10,14 @@ CASES = "/api/v1/cases"
 STATUSES = ["PREPARING", "SUBMITTED", "IN_REVIEW", "APPROVED", "REJECTED", "CANCELLED"]
 
 # Матриця з lab1/docs/requirements.md, розділ 2.2, записана окремо від коду сервісу.
-# Рядок — поточний статус, символ — запитаний: «✓» дозволено, «=» повтор, «✗» заборонено.
+# D-05: усі переходи дозволені, повторний статус не змінює даних.
 MATRIX = {
-    "PREPARING": "=✓✗✗✗✓",
-    "SUBMITTED": "✓=✓✗✗✓",
-    "IN_REVIEW": "✗✗=✓✓✓",
-    "APPROVED": "✗✗✗=✗✗",
-    "REJECTED": "✗✗✗✗=✗",
-    "CANCELLED": "✗✗✗✗✗=",
+    "PREPARING": "=✓✓✓✓✓",
+    "SUBMITTED": "✓=✓✓✓✓",
+    "IN_REVIEW": "✓✓=✓✓✓",
+    "APPROVED": "✓✓✓=✓✓",
+    "REJECTED": "✓✓✓✓=✓",
+    "CANCELLED": "✓✓✓✓✓=",
 }
 TERMINAL = {"APPROVED", "REJECTED", "CANCELLED"}
 
@@ -152,17 +152,22 @@ def test_t11_invalid_title_with_valid_deadline_changes_nothing(client, auth, db,
 
 @pytest.mark.parametrize("terminal", sorted(TERMINAL))
 @pytest.mark.parametrize("payload", [{"title": "Нова"}, {"deadline": None}, {"title": "Справа"}])
-def test_t11_patch_in_terminal_status_is_409_even_without_real_change(
+def test_t11_patch_in_terminal_status_is_allowed(
     client, auth, db, make_case, terminal, payload
 ):
     case_id = make_case(title="Справа", deadline="2026-11-30", status=terminal)
     before = snapshot(db, case_id)
     response = client.patch(f"{CASES}/{case_id}", json=payload, headers=auth)
-    assert_error(response, 409, "INVALID_STATE_TRANSITION")
-    assert snapshot(db, case_id) == before
+    assert response.status_code == 200
+    after = snapshot(db, case_id)
+    assert after[2] == before[2]
+    assert after[0] == payload.get("title", before[0])
+    assert response.json()["deadline"] == payload.get("deadline", "2026-11-30")
+    if payload == {"title": "Справа"}:
+        assert after == before
 
 
-def test_t11_validation_comes_before_terminal_check(client, auth, make_case):
+def test_t11_invalid_input_rejected_in_terminal_status(client, auth, make_case):
     case_id = make_case(status="APPROVED")
     response = client.patch(f"{CASES}/{case_id}", json={"title": None}, headers=auth)
     assert_error(response, 422, "VALIDATION_ERROR")
@@ -187,14 +192,13 @@ def test_t12_transition_matrix(client, auth, db, make_case, current, requested):
     case_id = make_case(status=current)
     before = snapshot(db, case_id)
     response = client.patch(f"{CASES}/{case_id}/status", json={"status": requested}, headers=auth)
-    if mark in "✓=":
-        assert response.status_code == 200
-        assert response.json()["status"] == requested
-        assert stored(db, case_id).status == requested
-    else:
-        error = assert_error(response, 409, "INVALID_STATE_TRANSITION")
-        assert f"{current} → {requested}" in error["message"]
+    assert response.status_code == 200
+    assert response.json()["status"] == requested
+    assert stored(db, case_id).status == requested
+    if mark == "=":
         assert snapshot(db, case_id) == before
+    else:
+        assert stored(db, case_id).updated_at > before[3]
 
 
 def test_t12_allowed_transition_updates_updated_at_and_response(client, auth, db, make_case):

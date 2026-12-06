@@ -1,0 +1,18 @@
+{
+  "code_sha256": "16ed383d46e504fdbd08ee1f369a72e1f21a7b3a6983f9256a9d6ac16cfe0789",
+  "mutant_sha256": "16ed383d46e504fdbd08ee1f369a72e1f21a7b3a6983f9256a9d6ac16cfe0789",
+  "tests_sha256": "f718a80d9516b7cf21dc210e93c791399d6f3af4a050faa1028656928f44bb66",
+  "exit_code": 0,
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "command": [
+    "/tmp/opencode/contract-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "--cov=app",
+    "--cov-branch",
+    "--cov-report=term-missing",
+    "--cov-report=json:/home/nero/Nure/term 7/AIiPE/AI-in-Software-Engineering/lab3/reports/lr3-v04/coverage-a0.json"
+  ]
+}

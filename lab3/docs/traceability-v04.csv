@@ -1,0 +1,9 @@
+FR,AC,Сценарій,Файл,Очікування
+FR-07,AC-06.1; AC-06.3,test_t12_transition_matrix,lab3/tests/test_case_updates.py,Усі 36 пар дозволені; зміна з кінцевого статусу зберігається
+FR-07,AC-06.3,test_t23_approved_case_can_reopen,lab3/tests/test_lr3_contract.py,Після APPROVED → PREPARING відповідь 200 і GET повертає PREPARING
+FR-06,AC-03.8,test_t11_patch_in_terminal_status_is_allowed,lab3/tests/test_case_updates.py,У кінцевому статусі дозволено редагування
+FR-03,R-18,test_case_title_length_after_trimming,lab3/tests/test_contract_v04.py,200 символів прийнято; 201 відхилено
+FR-01,R-18,test_email_maximum_length_after_trimming; test_password_maximum_length,lab3/tests/test_contract_v04.py,Граничні значення прийнято; перевищення відхилено
+FR-06,AC-03.8; R-18,test_oversized_patch_preserves_case,lab3/tests/test_contract_v04.py,Задовгий title відхилено 422; усі поля незмінні після GET
+FR-06,AC-03.8,test_t24_rejected_patch_preserves_both_fields_in_get,lab3/tests/test_lr3_contract.py,Некоректний дедлайн не зберігає нову назву
+FR-03,AC-03.1,test_t26_created_title_round_trips_exactly,lab3/tests/test_lr3_contract.py,Допустима назва з апострофом точно збережена

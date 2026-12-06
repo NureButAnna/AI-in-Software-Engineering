@@ -25,7 +25,8 @@ def test_demo_register_create_edit_close_filter_restart(db_file):
             assert client.patch(f"{API}/cases/{passport['id']}/status", json={"status": status}, headers=headers).status_code == 200
 
         reopen = client.patch(f"{API}/cases/{passport['id']}/status", json={"status": "PREPARING"}, headers=headers)
-        assert reopen.status_code == 409
+        assert reopen.status_code == 200
+        assert reopen.json()["status"] == "PREPARING"
 
         both = client.get(f"{API}/cases", params={"status": "PREPARING", "due": "upcoming", "today": "2026-11-09"}, headers=headers)
         assert [c["id"] for c in both.json()] == [visa["id"]]
@@ -38,6 +39,6 @@ def test_demo_register_create_edit_close_filter_restart(db_file):
         token = client.post(f"{API}/auth/login", json=CREDENTIALS).json()["access_token"]
         cases = client.get(f"{API}/cases", headers={"Authorization": f"Bearer {token}"}).json()
     assert [(c["title"], c["status"]) for c in cases] == [
-        ("Закордонний паспорт", "APPROVED"),
+        ("Закордонний паспорт", "PREPARING"),
         ("Віза", "PREPARING"),
     ]

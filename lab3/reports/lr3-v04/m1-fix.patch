@@ -1,0 +1,12 @@
+--- a/services.py
++++ b/services.py
+@@ -145,9 +145,6 @@
+ 
+ def change_status(db: Session, case: Case, new_status: str) -> Case:
+     """Окрема операція зміни статусу за матрицею; повторення поточного статусу — успіх без змін."""
+-    if case.status == "APPROVED" and new_status == "PREPARING":
+-        from app.errors import InvalidStateTransition
+-        raise InvalidStateTransition()
+     if new_status == case.status:
+         return case
+     case.status = new_status

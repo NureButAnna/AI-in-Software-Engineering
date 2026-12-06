@@ -23,11 +23,9 @@ def test_t22_all_error_kinds_share_one_shape(client, auth):
     assert_shape(client.get("/api/v1/cases/999", headers=auth), 404, "NOT_FOUND")
     assert_shape(client.post("/api/v1/cases", json={}, headers=auth), 422, "VALIDATION_ERROR")
     assert_shape(client.get("/api/v1/cases/abc", headers=auth), 422, "VALIDATION_ERROR")
-    created = client.post("/api/v1/cases", json={"title": "A"}, headers=auth).json()
-    assert_shape(
-        client.patch(f"/api/v1/cases/{created['id']}/status", json={"status": "APPROVED"}, headers=auth),
-        409, "INVALID_STATE_TRANSITION",
-    )
+    credentials = {"email": "duplicate@example.com", "password": "password123"}
+    assert client.post("/api/v1/auth/register", json=credentials).status_code == 201
+    assert_shape(client.post("/api/v1/auth/register", json=credentials), 409, "DUPLICATE_EMAIL")
 
 
 def test_t22_unknown_url_uses_same_shape(client):

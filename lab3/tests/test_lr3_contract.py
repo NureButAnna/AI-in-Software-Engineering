@@ -18,7 +18,7 @@ def read_case(client, auth, url):
     return response.json()
 
 
-def test_t23_approved_case_stays_closed_after_reopen_attempt(client, auth):
+def test_t23_approved_case_can_reopen(client, auth):
     url = create_case(client, auth, title="Заява")
     for status in ("SUBMITTED", "IN_REVIEW", "APPROVED"):
         response = client.patch(f"{url}/status", headers=auth, json={"status": status})
@@ -29,10 +29,8 @@ def test_t23_approved_case_stays_closed_after_reopen_attempt(client, auth):
     assert before["status"] == "APPROVED"
     response = client.patch(f"{url}/status", headers=auth, json={"status": "PREPARING"})
     after = read_case(client, auth, url)
-    assert (response.status_code, after["status"], after["updated_at"]) == (
-        409, "APPROVED", before["updated_at"]
-    )
-    assert response.json()["error"]["code"] == "INVALID_STATE_TRANSITION"
+    assert response.status_code == 200
+    assert after["status"] == "PREPARING"
 
 
 def test_t24_rejected_patch_preserves_both_fields_in_get(client, auth):

@@ -1,0 +1,14 @@
+{
+  "code_sha256": "16ed383d46e504fdbd08ee1f369a72e1f21a7b3a6983f9256a9d6ac16cfe0789",
+  "mutant_sha256": "c53239e444bda4d3bdd70e7cd53318721abba2877f89ad82a8eda32bfaf035a6",
+  "tests_sha256": "cf78b8bf01c13e25c730bc5dd0baeb20067cbde63ca264641c1bb4e830b9f0ec",
+  "exit_code": 1,
+  "python": "3.14.10 (main, Nov  4 2026, 18:21:50) [GCC 16.2.1 20260810]",
+  "command": [
+    "/tmp/opencode/contract-venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short"
+  ]
+}

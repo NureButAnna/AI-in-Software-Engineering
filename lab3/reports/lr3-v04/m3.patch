@@ -1,0 +1,11 @@
+--- a/services.py
++++ b/services.py
+@@ -73,7 +73,7 @@
+     now = utcnow()
+     case = Case(
+         owner_id=owner_id,
+-        title=title,
++        title=title.replace("'", "''"),
+         status=CaseStatus.PREPARING.value,
+         deadline=deadline,
+         created_at=now,
