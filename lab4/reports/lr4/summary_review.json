@@ -1,0 +1,47 @@
+[
+  {
+    "id": "TRI-03",
+    "summary": "Колір рамки кнопки відрізняється від макета. Кнопка та всі інші функції працюють.",
+    "source": "rule_based",
+    "ukrainian": "так",
+    "essence": "так",
+    "supported": "так",
+    "disputed_fragment": "немає"
+  },
+  {
+    "id": "TRI-07",
+    "summary": "Після успішного збереження записи зникають з бази. Підтверджено втрату даних.",
+    "source": "rule_based",
+    "ukrainian": "так",
+    "essence": "так",
+    "supported": "так",
+    "disputed_fragment": "немає"
+  },
+  {
+    "id": "TRI-13",
+    "summary": "Після входу користувач бачить чужі приватні заявки. Порушення розмежування доступу підтверджено.",
+    "source": "rule_based",
+    "ukrainian": "так",
+    "essence": "так",
+    "supported": "так",
+    "disputed_fragment": "немає"
+  },
+  {
+    "id": "TRI-18",
+    "summary": "Система іноді поводиться некоректно. Компонент, дії та наслідки не уточнено.",
+    "source": "rule_based",
+    "ukrainian": "так",
+    "essence": "так",
+    "supported": "так",
+    "disputed_fragment": "немає"
+  },
+  {
+    "id": "TRI-19",
+    "summary": "Підтверджено повну недоступність продукту всім користувачам без обхідного шляху. Технічна причина невідома.",
+    "source": "rule_based",
+    "ukrainian": "так",
+    "essence": "так",
+    "supported": "так",
+    "disputed_fragment": "немає"
+  }
+]
