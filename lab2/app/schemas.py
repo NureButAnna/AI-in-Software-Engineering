@@ -97,7 +97,14 @@ def _normalize_password(value: str) -> str:
         raise ValueError("Пароль не може перевищувати 128 символів")
     return value
 
-
+def _login_password(value: str) -> str:
+    """Мінімум 8 символів тут не перевіряється: за AC-02.4 помилка входу загальна."""
+    value = value.strip()
+    if not value:
+        raise ValueError("Пароль не може бути порожнім або лише з пробілів")
+    if len(value) > 128:
+        raise ValueError("Пароль не може перевищувати 128 символів")
+    return value
 
 class RegisterRequest(_Strict):
     email: Email
