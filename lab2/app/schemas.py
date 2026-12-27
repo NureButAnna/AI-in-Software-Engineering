@@ -52,6 +52,8 @@ def _details_from(exc: ValidationError) -> list[dict[str, str]]:
     details = []
     for err in exc.errors():
         field = ".".join(str(part) for part in err["loc"]) or "body"
+        # Назва невідомого поля надходить від клієнта й може не кодуватися в UTF-8.
+        field = field.encode("utf-8", "replace").decode("utf-8")
         if err["type"] == "value_error":
             message = str(err["ctx"]["error"])
         else:
@@ -73,6 +75,18 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)
 
 
+def _require_encodable(value: str) -> str:
+    """JSON дозволяє "\\ud800", але такий рядок не можна закодувати в UTF-8 і зберегти."""
+    try:
+        value.encode("utf-8")
+    except UnicodeEncodeError:
+        raise ValueError("Рядок містить некоректні символи Unicode") from None
+    return value
+
+
+Text = Annotated[str, AfterValidator(_require_encodable)]
+
+
 def _normalize_email(value: str) -> str:
     value = value.strip().lower()
     if not value:
@@ -84,7 +98,7 @@ def _normalize_email(value: str) -> str:
     return value
 
 
-Email = Annotated[str, AfterValidator(_normalize_email)]
+Email = Annotated[Text, AfterValidator(_normalize_email)]
 
 
 def _normalize_password(value: str) -> str:
@@ -108,12 +122,29 @@ def _login_password(value: str) -> str:
 
 class RegisterRequest(_Strict):
     email: Email
-    password: Annotated[str, AfterValidator(_normalize_password)]
+    password: Annotated[Text, AfterValidator(_normalize_password)]
 
 
 class LoginRequest(_Strict):
     email: Email
-    password: Annotated[str, AfterValidator(_login_password)]
+    password: Annotated[Text, AfterValidator(_login_password)]
+
+
+class ErrorDetail(BaseModel):
+    field: str
+    message: str
+
+
+class ErrorInfo(BaseModel):
+    code: str
+    message: str
+    details: list[ErrorDetail]
+
+
+class ErrorResponse(BaseModel):
+    """Єдина форма помилок (api-contract.md, §1.2); використовується для документації."""
+
+    error: ErrorInfo
 
 
 class UserResponse(BaseModel):
@@ -136,7 +167,7 @@ def _non_empty_trimmed(value: str) -> str:
     return value
 
 
-Title = Annotated[str, AfterValidator(_non_empty_trimmed)]
+Title = Annotated[Text, AfterValidator(_non_empty_trimmed)]
 Deadline = Annotated[date | None, BeforeValidator(parse_iso_date)]
 
 

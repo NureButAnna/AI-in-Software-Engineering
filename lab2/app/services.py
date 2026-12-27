@@ -29,6 +29,9 @@ from app.models import (
 from app.predicates import matches_due, matches_status
 from app.sorting import case_sort_key, uk_key
 
+# Найбільше ціле, яке SQLite може зберегти як id; більших записів існувати не може.
+_MAX_DB_ID = 2**63 - 1
+
 # Хеш для вирівнювання часу відповіді, коли email невідомий.
 _DUMMY_HASH = security.hash_password("not-a-real-password")
 
@@ -86,6 +89,8 @@ def create_case(db: Session, owner_id: int, title: str, deadline) -> Case:
 
 def get_owned_case(db: Session, owner_id: int, case_id: int) -> Case:
     """Чужа й неіснуюча справа однаково дають NotFound (FR-02)."""
+    if case_id > _MAX_DB_ID:
+        raise NotFound()
     case = db.get(Case, case_id)
     if case is None or case.owner_id != owner_id:
         raise NotFound()
@@ -144,7 +149,7 @@ def update_case(db: Session, case: Case, changes: dict) -> Case:
 
 
 def change_status(db: Session, case: Case, new_status: str) -> Case:
-    """Окрема операція зміни статусу за матрицею; повторення поточного статусу — успіх без змін."""
+    """Зміна на будь-який інший статус (D-05); повторення поточного — успіх без змін."""
     if new_status == case.status:
         return case
     case.status = new_status
