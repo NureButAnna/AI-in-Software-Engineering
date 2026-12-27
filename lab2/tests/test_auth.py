@@ -264,3 +264,33 @@ def test_t04_short_password_at_login_gives_same_general_401(client):
     wrong = client.post(LOGIN, json={"email": "nobody@example.com", "password": "wrongPass99"})
     assert_error(short, 401, "INVALID_CREDENTIALS")
     assert short.json() == wrong.json()
+
+
+# --- Межові значення -----------------------------------------------------------
+
+
+@pytest.mark.parametrize("token", ["1.9999999999.é", "é.é.é", "1.9999999999.ÿÿ"])
+def test_t05_non_ascii_token_is_401(client, token):
+    headers = {"Authorization": f"Bearer {token}".encode("latin-1")}
+    assert_error(client.get("/api/v1/cases", headers=headers), 401, "AUTH_REQUIRED")
+
+
+@pytest.mark.parametrize(("length", "status"), [(128, 401), (129, 422)])
+def test_t04_login_password_maximum_length(client, length, status):
+    response = client.post(LOGIN, json={"email": "user@example.com", "password": "a" * length})
+    code = "INVALID_CREDENTIALS" if status == 401 else "VALIDATION_ERROR"
+    assert_error(response, status, code)
+
+
+@pytest.mark.parametrize("url", [REGISTER, LOGIN])
+@pytest.mark.parametrize(
+    ("raw", "field"),
+    [
+        (r'{"email": "a@example.com", "password": "\ud800aaaaaaaa"}', "password"),
+        (r'{"email": "\ud800@example.com", "password": "examplePass8"}', "email"),
+    ],
+)
+def test_t02_lone_surrogate_is_422(client, url, raw, field):
+    response = client.post(url, content=raw, headers={"Content-Type": "application/json"})
+    error = assert_error(response, 422, "VALIDATION_ERROR")
+    assert [d["field"] for d in error["details"]] == [field]

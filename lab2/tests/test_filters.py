@@ -188,3 +188,12 @@ def test_review_upcoming_filter_max_date_has_no_overflow(client, auth, today, ex
     response = client.get(CASES, params={"due": "upcoming", "today": today}, headers=auth)
     assert response.status_code == 200
     assert [case["title"] for case in response.json()] == expected
+
+
+def test_t18_upcoming_near_the_end_of_calendar(client, auth):
+    created = client.post(CASES, json={"title": "Межа", "deadline": "9999-12-31"}, headers=auth).json()
+    listed = client.get(CASES, params={"due": "upcoming", "today": "9999-12-20"}, headers=auth)
+    assert listed.status_code == 200 and [c["id"] for c in listed.json()] == [created["id"]]
+    board = client.get("/api/v1/dashboard", params={"today": "9999-12-20"}, headers=auth)
+    assert board.status_code == 200
+    assert [c["id"] for c in board.json()["upcoming_cases"]] == [created["id"]]

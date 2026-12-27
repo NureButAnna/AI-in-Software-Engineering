@@ -296,3 +296,37 @@ def test_review_unknown_query_does_not_override_auth_or_ownership(client, auth, 
     other = make_user("other@example.com")
     assert client.patch(url, json=body, headers=other).status_code == 404
     assert client.patch(f"{CASES}/99999?unexpected=1", json=body, headers=auth).status_code == 404
+
+
+# --- Порядок перевірок: токен (401) → власник (404) → тіло (422) --------------
+
+BAD_BODIES = ["{", "", "null", "[1]", "42", '"text"', "[" * 100_000]
+
+
+@pytest.mark.parametrize("raw", BAD_BODIES, ids=range(len(BAD_BODIES)))
+@pytest.mark.parametrize("suffix", ["", "/status"])
+def test_t13_bad_body_is_checked_after_token_and_owner(client, auth, make_user, make_case, suffix, raw):
+    own = make_case()
+    other = make_user("other@example.com")
+    foreign = client.post(CASES, json={"title": "Чужа"}, headers=other).json()["id"]
+    json_type = {"Content-Type": "application/json"}
+
+    def patch(case_id, headers):
+        return client.patch(f"{CASES}/{case_id}{suffix}", content=raw, headers={**json_type, **headers})
+
+    assert_error(patch(own, {}), 401, "AUTH_REQUIRED")
+    assert_error(patch(foreign, auth), 404, "NOT_FOUND")
+    assert_error(patch(own, auth), 422, "VALIDATION_ERROR")
+
+
+def test_t07_create_with_malformed_body_requires_token_first(client, auth):
+    headers = {"Content-Type": "application/json"}
+    assert_error(client.post(CASES, content="{", headers=headers), 401, "AUTH_REQUIRED")
+    assert_error(client.post(CASES, content="{", headers={**headers, **auth}), 422, "VALIDATION_ERROR")
+
+
+@pytest.mark.parametrize("content_type", [None, "text/plain"])
+def test_t07_body_must_be_declared_as_json(client, auth, content_type):
+    headers = dict(auth) if content_type is None else {**auth, "Content-Type": content_type}
+    response = client.post(CASES, content='{"title": "A"}', headers=headers)
+    assert_error(response, 422, "VALIDATION_ERROR")

@@ -111,3 +111,36 @@ def test_review_auth_unknown_query_rejected(client):
     assert_shape(client.post("/api/v1/auth/register?unexpected=1", json=credentials), 422, "VALIDATION_ERROR")
     assert client.post("/api/v1/auth/register", json=credentials).status_code == 201
     assert_shape(client.post("/api/v1/auth/login?unexpected=1", json=credentials), 422, "VALIDATION_ERROR")
+
+
+def test_t22_openapi_describes_query_parameters(client):
+    paths = client.get("/openapi.json").json()["paths"]
+    cases = {p["name"]: p for p in paths["/api/v1/cases"]["get"]["parameters"]}
+    assert set(cases) == {"status", "due", "today"}
+    assert not any(p["required"] for p in cases.values())
+    assert cases["due"]["schema"]["enum"] == ["overdue", "upcoming"]
+    assert len(cases["status"]["schema"]["enum"]) == 6
+    [today] = paths["/api/v1/dashboard"]["get"]["parameters"]
+    assert today["name"] == "today" and today["required"] is True
+
+
+@pytest.mark.parametrize(
+    ("method", "path", "codes"),
+    [
+        ("post", "/auth/register", {"201", "409", "422"}),
+        ("post", "/auth/login", {"200", "401", "422"}),
+        ("post", "/cases", {"201", "401", "422"}),
+        ("get", "/cases", {"200", "401", "422"}),
+        ("get", "/cases/{case_id}", {"200", "401", "404", "422"}),
+        ("patch", "/cases/{case_id}", {"200", "401", "404", "422"}),
+        ("patch", "/cases/{case_id}/status", {"200", "401", "404", "422"}),
+        ("delete", "/cases/{case_id}", {"204", "401", "404", "422"}),
+        ("get", "/dashboard", {"200", "401", "422"}),
+    ],
+)
+def test_t22_openapi_describes_contract_responses(client, method, path, codes):
+    responses = client.get("/openapi.json").json()["paths"][f"/api/v1{path}"][method]["responses"]
+    assert set(responses) == codes
+    for code in codes - {"200", "201", "204"}:
+        schema = responses[code]["content"]["application/json"]["schema"]
+        assert schema == {"$ref": "#/components/schemas/ErrorResponse"}

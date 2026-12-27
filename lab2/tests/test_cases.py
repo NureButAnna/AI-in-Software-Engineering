@@ -239,3 +239,37 @@ def test_review_documents_sorted_by_ukrainian_title_not_creation(client, auth, d
     assert [doc["title"] for doc in response.json()["documents"]] == [
         "Абетка", "гілка", "Ґанок", "єнот", "Індекс", "Їжак", "Якір",
     ]
+
+
+# --- Межові ідентифікатори та порядок перевірок ------------------------------
+
+
+@pytest.mark.parametrize(
+    ("method", "suffix", "body"),
+    [
+        ("GET", "", None),
+        ("PATCH", "", {"title": "X"}),
+        ("PATCH", "/status", {"status": "SUBMITTED"}),
+        ("DELETE", "", None),
+    ],
+)
+@pytest.mark.parametrize("case_id", [2**63 - 1, 2**63, 10**20])
+def test_t08_id_beyond_sqlite_integer_is_404(client, auth, method, suffix, body, case_id):
+    response = client.request(method, f"{CASES}/{case_id}{suffix}", json=body, headers=auth)
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "NOT_FOUND"
+
+
+@pytest.mark.parametrize("raw", [r'{"title": "\ud800"}', r'{"title": "A", "\ud800": 1}'])
+def test_t07_lone_surrogate_is_422_and_creates_nothing(client, auth, raw):
+    response = client.post(CASES, content=raw, headers={**auth, "Content-Type": "application/json"})
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "VALIDATION_ERROR"
+    assert client.get(CASES, headers=auth).json() == []
+
+
+def test_t07_emoji_surrogate_pair_is_valid(client, auth):
+    response = client.post(
+        CASES, content=r'{"title": "\ud83d\ude00"}', headers={**auth, "Content-Type": "application/json"}
+    )
+    assert response.status_code == 201 and response.json()["title"] == "😀"
