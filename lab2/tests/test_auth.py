@@ -256,3 +256,11 @@ def test_review_registration_and_login_trim_password_consistently(client, length
 def test_review_login_rejects_password_over_maximum_after_trim(client):
     response = client.post(LOGIN, json={**VALID, "password": " " + "a" * 129 + " "})
     assert_error(response, 422, "VALIDATION_ERROR")
+
+
+
+def test_t04_short_password_at_login_gives_same_general_401(client):
+    short = client.post(LOGIN, json={"email": "nobody@example.com", "password": "short"})
+    wrong = client.post(LOGIN, json={"email": "nobody@example.com", "password": "wrongPass99"})
+    assert_error(short, 401, "INVALID_CREDENTIALS")
+    assert short.json() == wrong.json()
