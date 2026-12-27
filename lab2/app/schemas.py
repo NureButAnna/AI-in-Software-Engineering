@@ -113,7 +113,7 @@ class RegisterRequest(_Strict):
 
 class LoginRequest(_Strict):
     email: Email
-    password: Annotated[str, AfterValidator(_normalize_password)]
+    password: Annotated[str, AfterValidator(_login_password)]
 
 
 class UserResponse(BaseModel):
