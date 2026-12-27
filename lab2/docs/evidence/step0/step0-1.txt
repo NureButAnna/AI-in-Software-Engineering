@@ -1,0 +1,10 @@
+PS C:\Users\Acer\Documents\skill-test> $log.Name
+6bd8b337-577a-4db3-a42e-320b492936fe.jsonl
+PS C:\Users\Acer\Documents\skill-test> (Select-String -Path $log.FullName -Pattern '"skill":\s*"papertrail-slice"' -AllMatches).Matches.Value
+"skill":"papertrail-slice"
+"skill":"papertrail-slice"
+"skill":"papertrail-slice"
+"skill":"papertrail-slice"
+PS C:\Users\Acer\Documents\skill-test> git status --short
+PS C:\Users\Acer\Documents\skill-test> git rev-parse --short HEAD
+12ffdec
