@@ -89,3 +89,25 @@ def test_create_app_without_path_uses_environment_database(tmp_path, monkeypatch
     app = create_app(secret_key="s")
     app.state.engine.dispose()
     assert target.exists()
+
+
+@pytest.mark.parametrize("method", ["get", "delete"])
+def test_review_case_no_query_routes_reject_unknown_parameter(client, auth, method):
+    case_id = client.post("/api/v1/cases", json={"title": "Справа"}, headers=auth).json()["id"]
+    url = f"/api/v1/cases/{case_id}"
+    response = getattr(client, method)(f"{url}?unexpected=1", headers=auth)
+    assert_shape(response, 422, "VALIDATION_ERROR")
+    assert client.get(url, headers=auth).status_code == 200
+
+
+def test_review_create_unknown_query_creates_nothing(client, auth):
+    response = client.post("/api/v1/cases?unexpected=1", json={"title": "Справа"}, headers=auth)
+    assert_shape(response, 422, "VALIDATION_ERROR")
+    assert client.get("/api/v1/cases", headers=auth).json() == []
+
+
+def test_review_auth_unknown_query_rejected(client):
+    credentials = {"email": "query@example.com", "password": "examplePass8"}
+    assert_shape(client.post("/api/v1/auth/register?unexpected=1", json=credentials), 422, "VALIDATION_ERROR")
+    assert client.post("/api/v1/auth/register", json=credentials).status_code == 201
+    assert_shape(client.post("/api/v1/auth/login?unexpected=1", json=credentials), 422, "VALIDATION_ERROR")

@@ -102,7 +102,8 @@ def current_user(
 
 
 @router.post("/auth/register", status_code=201, response_model=schemas.UserResponse, tags=["auth"], openapi_extra=_body_doc(schemas.RegisterRequest))
-def register(payload: dict[str, Any] = Body(...), db: Session = Depends(get_db)):
+def register(request: Request, payload: dict[str, Any] = Body(...), db: Session = Depends(get_db)):
+    schemas.reject_query(request.query_params)
     data = schemas.validate(schemas.RegisterRequest, payload)
     user = services.register_user(db, data.email, data.password)
     return schemas.UserResponse(
@@ -114,6 +115,7 @@ def register(payload: dict[str, Any] = Body(...), db: Session = Depends(get_db))
 def login(
     request: Request, payload: dict[str, Any] = Body(...), db: Session = Depends(get_db)
 ):
+    schemas.reject_query(request.query_params)
     data = schemas.validate(schemas.LoginRequest, payload)
     user = services.authenticate(db, data.email, data.password)
     token = security.issue_token(user.id, request.app.state.secret_key)
@@ -122,10 +124,12 @@ def login(
 
 @router.post("/cases", status_code=201, response_model=schemas.CaseResponse, tags=["cases"], openapi_extra=_body_doc(schemas.CaseCreate))
 def create_case(
+    request: Request,
     payload: dict[str, Any] = Body(...),
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
+    schemas.reject_query(request.query_params)
     data = schemas.validate(schemas.CaseCreate, payload)
     case = services.create_case(db, user.id, data.title, data.deadline)
     return schemas.CaseResponse.from_case(case)
@@ -142,11 +146,13 @@ def list_cases(
 
 @router.get("/cases/{case_id}", response_model=schemas.CaseDetailsResponse, tags=["cases"])
 def get_case(
+    request: Request,
     case_id: int = Path(gt=0),
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
     case = services.get_owned_case(db, user.id, case_id)
+    schemas.reject_query(request.query_params)
     related = services.case_details(db, case)
     return schemas.CaseDetailsResponse(
         **schemas.CaseResponse.from_case(case).model_dump(), **related
@@ -155,13 +161,15 @@ def get_case(
 
 @router.patch("/cases/{case_id}", response_model=schemas.CaseResponse, tags=["cases"], openapi_extra=_body_doc(schemas.CasePatch))
 def patch_case(
+    request: Request,
     case_id: int = Path(gt=0),
     payload: dict[str, Any] = Body(...),
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
-    # Порядок перевірок: токен → існування й власник → коректність даних → дозволеність статусом.
+    # Порядок перевірок: токен → існування й власник → коректність query та даних.
     case = services.get_owned_case(db, user.id, case_id)
+    schemas.reject_query(request.query_params)
     data = schemas.validate(schemas.CasePatch, payload)
     case = services.update_case(db, case, data.model_dump(exclude_unset=True))
     return schemas.CaseResponse.from_case(case)
@@ -169,12 +177,14 @@ def patch_case(
 
 @router.patch("/cases/{case_id}/status", response_model=schemas.CaseResponse, tags=["cases"], openapi_extra=_body_doc(schemas.StatusChange))
 def patch_case_status(
+    request: Request,
     case_id: int = Path(gt=0),
     payload: dict[str, Any] = Body(...),
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
     case = services.get_owned_case(db, user.id, case_id)
+    schemas.reject_query(request.query_params)
     data = schemas.validate(schemas.StatusChange, payload)
     case = services.change_status(db, case, data.status)
     return schemas.CaseResponse.from_case(case)
@@ -182,11 +192,13 @@ def patch_case_status(
 
 @router.delete("/cases/{case_id}", status_code=204, response_class=Response, tags=["cases"])
 def delete_case(
+    request: Request,
     case_id: int = Path(gt=0),
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
     case = services.get_owned_case(db, user.id, case_id)
+    schemas.reject_query(request.query_params)
     services.delete_case(db, case)
     return Response(status_code=204)
 

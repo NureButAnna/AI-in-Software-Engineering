@@ -1,0 +1,435 @@
+F.F.FF.FF.FFFFFF.FF.                                                     [100%]
+=================================== FAILURES ===================================
+________ test_review_password_length_after_trim_on_registration[7-422] _________
+tests/test_auth.py:243: in test_review_password_length_after_trim_on_registration
+    assert response.status_code == expected
+E   assert 201 == 422
+E    +  where 201 = <Response [201 Created]>.status_code
+_______ test_review_password_length_after_trim_on_registration[128-201] ________
+tests/test_auth.py:243: in test_review_password_length_after_trim_on_registration
+    assert response.status_code == expected
+E   assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+_______ test_review_registration_and_login_trim_password_consistently[8] _______
+tests/test_auth.py:252: in test_review_registration_and_login_trim_password_consistently
+    assert client.post(LOGIN, json={**VALID, "password": attempt}).status_code == 200
+E   AssertionError: assert 401 == 200
+E    +  where 401 = <Response [401 Unauthorized]>.status_code
+E    +    where <Response [401 Unauthorized]> = post('/api/v1/auth/login', json={'email': 'user@example.com', 'password': 'aaaaaa b'})
+E    +      where post = <starlette.testclient.TestClient object at 0x7f002d3c5a00>.post
+______ test_review_registration_and_login_trim_password_consistently[128] ______
+tests/test_auth.py:250: in test_review_registration_and_login_trim_password_consistently
+    assert client.post(REGISTER, json={**VALID, "password": f"  {password} "}).status_code == 201
+E   AssertionError: assert 422 == 201
+E    +  where 422 = <Response [422 Unprocessable Entity]>.status_code
+E    +    where <Response [422 Unprocessable Entity]> = post('/api/v1/auth/register', json={'email': 'user@example.com', 'password': '  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa b '})
+E    +      where post = <starlette.testclient.TestClient object at 0x7f002d3c5970>.post
+_____________ test_review_patch_unknown_query_is_atomic[-payload0] _____________
+tests/test_case_updates.py:285: in test_review_patch_unknown_query_is_atomic
+    error = assert_error(response, 422, "VALIDATION_ERROR")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_case_updates.py:26: in assert_error
+    assert response.status_code == status
+E   assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+_________ test_review_patch_unknown_query_is_atomic[/status-payload1] __________
+tests/test_case_updates.py:285: in test_review_patch_unknown_query_is_atomic
+    error = assert_error(response, 422, "VALIDATION_ERROR")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_case_updates.py:26: in assert_error
+    assert response.status_code == status
+E   assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+_________ test_review_documents_sorted_by_ukrainian_title_not_creation _________
+tests/test_cases.py:239: in test_review_documents_sorted_by_ukrainian_title_not_creation
+    assert [doc["title"] for doc in response.json()["documents"]] == [
+E   AssertionError: assert ['Якір', 'єно...'Індекс', ...] == ['Абетка', 'г..., 'Їжак', ...]
+E
+E     At index 0 diff: 'Якір' != 'Абетка'
+E     Use -v to get more diff
+________________ test_review_dashboard_max_date_has_no_overflow ________________
+tests/test_delete_dashboard.py:298: in test_review_dashboard_max_date_has_no_overflow
+    response = client.get(DASHBOARD, params={"today": "9999-12-31"}, headers=auth)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:1053: in get
+    return self.request(
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+                 ^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+../../.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+../../.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../../.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:2929: in app
+    await route.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:762: in app
+    raw_response = await run_endpoint_function(
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+../../.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+../../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/routes.py:199: in get_dashboard
+    data = services.dashboard(db, user.id, today)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/services.py:173: in dashboard
+    "upcoming_cases": [c for c in cases if matches_due(c, "upcoming", today)],
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/predicates.py:35: in matches_due
+    return today <= case.deadline <= today + timedelta(days=UPCOMING_DAYS)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OverflowError: date value out of range
+________ test_review_case_no_query_routes_reject_unknown_parameter[get] ________
+tests/test_errors.py:99: in test_review_case_no_query_routes_reject_unknown_parameter
+    assert_shape(response, 422, "VALIDATION_ERROR")
+tests/test_errors.py:13: in assert_shape
+    assert response.status_code == status
+E   assert 200 == 422
+E    +  where 200 = <Response [200 OK]>.status_code
+______ test_review_case_no_query_routes_reject_unknown_parameter[delete] _______
+tests/test_errors.py:99: in test_review_case_no_query_routes_reject_unknown_parameter
+    assert_shape(response, 422, "VALIDATION_ERROR")
+tests/test_errors.py:13: in assert_shape
+    assert response.status_code == status
+E   assert 204 == 422
+E    +  where 204 = <Response [204 No Content]>.status_code
+_______________ test_review_create_unknown_query_creates_nothing _______________
+tests/test_errors.py:105: in test_review_create_unknown_query_creates_nothing
+    assert_shape(response, 422, "VALIDATION_ERROR")
+tests/test_errors.py:13: in assert_shape
+    assert response.status_code == status
+E   assert 201 == 422
+E    +  where 201 = <Response [201 Created]>.status_code
+___________________ test_review_auth_unknown_query_rejected ____________________
+tests/test_errors.py:111: in test_review_auth_unknown_query_rejected
+    assert_shape(client.post("/api/v1/auth/register?unexpected=1", json=credentials), 422, "VALIDATION_ERROR")
+tests/test_errors.py:13: in assert_shape
+    assert response.status_code == status
+E   assert 201 == 422
+E    +  where 201 = <Response [201 Created]>.status_code
+__ test_review_upcoming_filter_max_date_has_no_overflow[9999-12-18-expected1] __
+tests/test_filters.py:188: in test_review_upcoming_filter_max_date_has_no_overflow
+    response = client.get(CASES, params={"due": "upcoming", "today": today}, headers=auth)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:1053: in get
+    return self.request(
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+                 ^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+../../.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+../../.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../../.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:2929: in app
+    await route.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:762: in app
+    raw_response = await run_endpoint_function(
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+../../.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+../../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/routes.py:139: in list_cases
+    cases = services.list_cases(db, user.id, status=status, due=due, today=today)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/services.py:109: in list_cases
+    case for case in cases if matches_status(case, status) and matches_due(case, due, today)
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/predicates.py:35: in matches_due
+    return today <= case.deadline <= today + timedelta(days=UPCOMING_DAYS)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OverflowError: date value out of range
+__ test_review_upcoming_filter_max_date_has_no_overflow[9999-12-31-expected2] __
+tests/test_filters.py:188: in test_review_upcoming_filter_max_date_has_no_overflow
+    response = client.get(CASES, params={"due": "upcoming", "today": today}, headers=auth)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:1053: in get
+    return self.request(
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:518: in request
+    return super().request(
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:825: in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:928: in send
+    raise exc
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:922: in send
+    response.read()
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:881: in read
+    self._content = b"".join(self.iter_bytes())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:897: in iter_bytes
+    for raw_bytes in self.iter_raw():
+                     ^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_models.py:951: in iter_raw
+    for raw_stream_bytes in self.stream:
+                            ^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/httpx/_client.py:153: in __iter__
+    for chunk in self._stream:
+                 ^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:384: in iter_body
+    exit_stack.close()
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:618: in close
+    self.__exit__(None, None, None)
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:610: in __exit__
+    raise exc_details[1]
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py:595: in __exit__
+    if cb(*exc_details):
+       ^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:399: in close_app
+    raise exception
+../../.venv/lib/python3.12/site-packages/anyio/from_thread.py:272: in _call_func
+    retval = await retval_or_awaitable
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/starlette/testclient.py:366: in run_app
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/applications.py:1224: in __call__
+    await super().__call__(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/applications.py:96: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:186: in __call__
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/middleware/errors.py:164: in __call__
+    await self.app(scope, receive, _send)
+../../.venv/lib/python3.12/site-packages/fastapi/telemetry/_asgi.py:151: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/_body_limit.py:80: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/middleware/exceptions.py:63: in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../../.venv/lib/python3.12/site-packages/fastapi/middleware/asyncexitstack.py:18: in __call__
+    await self.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/routing.py:683: in __call__
+    await self.middleware_stack(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:2929: in app
+    await route.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1916: in handle
+    await self.original_router.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:3015: in handle
+    await included_router._handle_selected(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1945: in _handle_selected
+    await original_route.handle(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:1373: in handle
+    await effective_context.app(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:175: in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:53: in wrapped_app
+    raise exc
+../../.venv/lib/python3.12/site-packages/starlette/_exception_handler.py:42: in wrapped_app
+    await app(scope, receive, sender)
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:161: in app
+    response = await f(request)
+               ^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:762: in app
+    raw_response = await run_endpoint_function(
+../../.venv/lib/python3.12/site-packages/fastapi/routing.py:383: in run_endpoint_function
+    return await run_in_threadpool(
+../../.venv/lib/python3.12/site-packages/starlette/concurrency.py:34: in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/anyio/to_thread.py:65: in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+../../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:2779: in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/anyio/_backends/_asyncio.py:1124: in run
+    result = context.run(func, *args)
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+../../.venv/lib/python3.12/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint
+    return function(**arguments)
+           ^^^^^^^^^^^^^^^^^^^^^
+app/routes.py:139: in list_cases
+    cases = services.list_cases(db, user.id, status=status, due=due, today=today)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/services.py:109: in list_cases
+    case for case in cases if matches_status(case, status) and matches_due(case, due, today)
+                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+app/predicates.py:35: in matches_due
+    return today <= case.deadline <= today + timedelta(days=UPCOMING_DAYS)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OverflowError: date value out of range
+=============================== warnings summary ===============================
+../../.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  <venv>/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_auth.py::test_review_password_length_after_trim_on_registration[7-422]
+FAILED tests/test_auth.py::test_review_password_length_after_trim_on_registration[128-201]
+FAILED tests/test_auth.py::test_review_registration_and_login_trim_password_consistently[8]
+FAILED tests/test_auth.py::test_review_registration_and_login_trim_password_consistently[128]
+FAILED tests/test_case_updates.py::test_review_patch_unknown_query_is_atomic[-payload0]
+FAILED tests/test_case_updates.py::test_review_patch_unknown_query_is_atomic[/status-payload1]
+FAILED tests/test_cases.py::test_review_documents_sorted_by_ukrainian_title_not_creation
+FAILED tests/test_delete_dashboard.py::test_review_dashboard_max_date_has_no_overflow
+FAILED tests/test_errors.py::test_review_case_no_query_routes_reject_unknown_parameter[get]
+FAILED tests/test_errors.py::test_review_case_no_query_routes_reject_unknown_parameter[delete]
+FAILED tests/test_errors.py::test_review_create_unknown_query_creates_nothing
+FAILED tests/test_errors.py::test_review_auth_unknown_query_rejected - assert...
+FAILED tests/test_filters.py::test_review_upcoming_filter_max_date_has_no_overflow[9999-12-18-expected1]
+FAILED tests/test_filters.py::test_review_upcoming_filter_max_date_has_no_overflow[9999-12-31-expected2]
+14 failed, 6 passed, 470 deselected, 1 warning in 4.56s

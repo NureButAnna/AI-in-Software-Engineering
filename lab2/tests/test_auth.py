@@ -234,3 +234,25 @@ def test_token_roundtrip_and_expiry():
 
 def test_router_prefix_is_api_v1():
     assert router.prefix == "/api/v1"
+
+
+@pytest.mark.parametrize("length,expected", [(7, 422), (8, 201), (128, 201), (129, 422)])
+def test_review_password_length_after_trim_on_registration(client, app, length, expected):
+    password = " " + "a" * length + " "
+    response = client.post(REGISTER, json={"email": VALID["email"], "password": password})
+    assert response.status_code == expected
+    assert count_users(app) == (1 if expected == 201 else 0)
+
+
+@pytest.mark.parametrize("length", [8, 128])
+def test_review_registration_and_login_trim_password_consistently(client, length):
+    password = "a" * (length - 2) + " b"
+    assert client.post(REGISTER, json={**VALID, "password": f"  {password} "}).status_code == 201
+    for attempt in (password, f"  {password}  "):
+        assert client.post(LOGIN, json={**VALID, "password": attempt}).status_code == 200
+    assert client.post(LOGIN, json={**VALID, "password": password.replace(" ", "x")}).status_code == 401
+
+
+def test_review_login_rejects_password_over_maximum_after_trim(client):
+    response = client.post(LOGIN, json={**VALID, "password": " " + "a" * 129 + " "})
+    assert_error(response, 422, "VALIDATION_ERROR")

@@ -223,3 +223,19 @@ def test_t09_sort_key_helpers():
     assert uk_key("Єдність") > uk_key("Дім") and uk_key("Єдність") < uk_key("Іванів")
     assert uk_key("Об'єкт") == uk_key("Обєкт")  # апостроф ігнорується
     assert uk_key("Zebra") < uk_key("Абрикос")  # латиниця й цифри — перед кирилицею
+
+
+def test_review_documents_sorted_by_ukrainian_title_not_creation(client, auth, db):
+    case = client.post(CASES, json={"title": "Справа"}, headers=auth).json()
+    owner = db.scalar(select(User)).id
+    for title in ("Якір", "єнот", "Ґанок", "Абетка", "гілка", "Індекс", "Їжак"):
+        document = Document(owner_id=owner, title=title, received_date=date(2026, 1, 1))
+        db.add(document)
+        db.flush()
+        db.add(CaseDocument(case_id=case["id"], document_id=document.id))
+    db.commit()
+    response = client.get(f"{CASES}/{case['id']}", headers=auth)
+    assert response.status_code == 200
+    assert [doc["title"] for doc in response.json()["documents"]] == [
+        "Абетка", "гілка", "Ґанок", "єнот", "Індекс", "Їжак", "Якір",
+    ]

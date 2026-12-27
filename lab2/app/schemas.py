@@ -87,8 +87,9 @@ def _normalize_email(value: str) -> str:
 Email = Annotated[str, AfterValidator(_normalize_email)]
 
 
-def _new_password(value: str) -> str:
-    if not value.strip():
+def _normalize_password(value: str) -> str:
+    value = value.strip()
+    if not value:
         raise ValueError("Пароль не може бути порожнім або лише з пробілів")
     if len(value) < 8:
         raise ValueError("Пароль має містити щонайменше 8 символів")
@@ -97,22 +98,15 @@ def _new_password(value: str) -> str:
     return value
 
 
-def _login_password(value: str) -> str:
-    if not value.strip():
-        raise ValueError("Пароль не може бути порожнім або лише з пробілів")
-    if len(value) > 128:
-        raise ValueError("Пароль не може перевищувати 128 символів")
-    return value
-
 
 class RegisterRequest(_Strict):
     email: Email
-    password: Annotated[str, AfterValidator(_new_password)]
+    password: Annotated[str, AfterValidator(_normalize_password)]
 
 
 class LoginRequest(_Strict):
     email: Email
-    password: Annotated[str, AfterValidator(_login_password)]
+    password: Annotated[str, AfterValidator(_normalize_password)]
 
 
 class UserResponse(BaseModel):
@@ -240,6 +234,15 @@ class DashboardResponse(BaseModel):
     overdue_cases: list[CaseResponse]
     upcoming_cases: list[CaseResponse]
     due_reminders: list[ReminderItem]
+
+
+def reject_query(query_params: Any) -> None:
+    """Маршрути без query-параметрів: помилка 422 до зміни даних."""
+    if query_params:
+        raise ValidationFailed(details=[
+            {"field": name, "message": "Невідомий параметр запиту"}
+            for name in sorted(set(query_params.keys()))
+        ])
 
 
 def parse_today(query_params: Any, *, required: bool = True) -> date | None:

@@ -120,8 +120,8 @@ def case_details(db: Session, case: Case) -> dict:
         select(Document)
         .join(CaseDocument, CaseDocument.document_id == Document.id)
         .where(CaseDocument.case_id == case.id)
-        .order_by(Document.created_at, Document.id)
     ).all()
+    documents = sorted(documents, key=lambda item: (uk_key(item.title), item.id))
     institutions = db.scalars(
         select(Institution)
         .join(CaseInstitution, CaseInstitution.institution_id == Institution.id)
