@@ -1,0 +1,51 @@
+{
+  "metrics": {
+    "rules_version": "letters-rules-v4",
+    "n": 5,
+    "correct": {
+      "category": 5,
+      "priority": 5,
+      "deadline": 5,
+      "dates": 5,
+      "documents": 3,
+      "category_and_priority": 5,
+      "all_fields": 3,
+      "hit_at_2": 5
+    },
+    "accuracy": {
+      "category": 1.0,
+      "priority": 1.0,
+      "deadline": 1.0,
+      "dates": 1.0,
+      "documents": 0.6,
+      "category_and_priority": 1.0,
+      "all_fields": 0.6,
+      "hit_at_2": 1.0
+    },
+    "schema_valid_rate": "N/A",
+    "fallback_rate": 1.0,
+    "provider_calls": 0,
+    "latency_median_ms": 0.2655,
+    "latency_max_ms": 2.8943
+  },
+  "errors": [
+    {
+      "id": "HL-01",
+      "field": "documents",
+      "expected": [],
+      "actual": [
+        "анкета"
+      ]
+    },
+    {
+      "id": "HL-05",
+      "field": "documents",
+      "expected": [
+        "сертифікат тесту Cambridge TOEFL IELTS"
+      ],
+      "actual": [
+        "сертифікат"
+      ]
+    }
+  ]
+}

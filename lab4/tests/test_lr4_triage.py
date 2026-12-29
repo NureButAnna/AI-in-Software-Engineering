@@ -403,3 +403,10 @@ def test_document_names(text, documents):
 def test_summary_after_human_review(text, summary):
     """Зауваження рецензентки: зайвий документ, втрачене «якнайшвидше», повторена дата."""
     assert rules(text)[0]["summary"] == summary
+
+
+def test_latin_lookalikes_inside_words():
+    """У справжньому листі «січня» набрано з латинською c; назви латиницею не змінюються."""
+    s, dates = rules("Заповніть анкету IELTS дo 20 c\u0456чня 2027".replace("дo", "д\u006f"))
+    assert dates == [("2027-01-20", "deadline")] and s["documents"] == ["анкета"]
+    assert rules("Подайте IELTS і TOEFL")[0]["summary"].startswith("Подайте IELTS і TOEFL.")

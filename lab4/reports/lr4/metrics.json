@@ -1,6 +1,6 @@
 {
   "metrics": {
-    "rules_version": "letters-rules-v3",
+    "rules_version": "letters-rules-v4",
     "n": 20,
     "correct": {
       "category": 20,
@@ -25,8 +25,8 @@
     "schema_valid_rate": "N/A",
     "fallback_rate": 1.0,
     "provider_calls": 0,
-    "latency_median_ms": 0.13325,
-    "latency_max_ms": 0.2035
+    "latency_median_ms": 0.23995,
+    "latency_max_ms": 0.3362
   },
   "errors": [
     {

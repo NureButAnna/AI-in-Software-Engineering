@@ -9,7 +9,7 @@ AI-компонент, який читає текст листа до справ
 | `app/letters.py` | правила: документи, дати та їхні ролі, категорія |
 | `app/triage.py` | схема поради, картки, базовий алгоритм, агент, fallback |
 | `app/triage_routes.py`, `app/providers.py` | маршрути; MockLLM |
-| `data/` | 4 листи для налаштування, 20 контрольних, 4 картки |
+| `data/` | 4 листи для налаштування, 20 контрольних, 5 від людини, 4 картки |
 | `scripts/evaluate_triage.py` | оцінювання |
 | [`docs/`](docs/) | вимоги, контракт, простежуваність, AI-журнал, [звіт](docs/lab-04.md) |
 | [`reports/lr4/`](reports/lr4/) | результати прогонів |
@@ -71,7 +71,7 @@ python -m uvicorn app.main:create_app --factory --host 127.0.0.1
 Файл JSONL, по одному об'єкту в рядку, з полями як у `data/triage-test.jsonl`:
 
 ```powershell
-python -m scripts.evaluate_triage data\my-letters.jsonl
+python -m scripts.evaluate_triage data\letters-human.jsonl
 ```
 
 Оцінки п'яти підсумків людина вносить у `docs/summary-review.csv`. Якщо текст підсумку зміниться,

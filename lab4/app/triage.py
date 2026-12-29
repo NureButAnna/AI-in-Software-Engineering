@@ -65,7 +65,7 @@ CARDS = json.loads(
 )
 CARD_TEXTS = {c["id"]: c["text"] for c in CARDS}
 PROMPT_VERSION = "letters-v1"
-RULES_VERSION = "letters-rules-v3"
+RULES_VERSION = "letters-rules-v4"
 PRIORITY_RULES = (
     f"high: дедлайн або призначена дата вже минули чи настають протягом {UPCOMING_DAYS} днів від today включно. "
     "medium: потрібна дія, але до дати більше часу або дату не вказано. "
@@ -139,7 +139,10 @@ def _summary(text, found, deadline, priority, today):
         when = "Строк у листі не вказано."
     if documents:
         return _cut("Документи: " + ", ".join(documents), 159 - len(when)).rstrip(".") + ". " + when
-    return clean if when in clean and len(clean) <= 160 else _cut(clean, 159 - len(when)) + " " + when
+    if when in clean and len(clean) <= 160:
+        return clean
+    body = _cut(clean, 158 - len(when))
+    return body + ("" if body[-1] in ".!?…" else ".") + " " + when
 
 
 def _cut(text, limit=160):
