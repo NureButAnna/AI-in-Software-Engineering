@@ -1,7 +1,7 @@
 # Зрізи PaperTrail (Release MVP, 9 маршрутів ЛР1 + технічний GET /health)
 
 Розділи вказано за lab1/docs/requirements.md («Контракт даних і бізнес-правил», далі КД)
-і lab1/docs/api-contract.md (далі API). Код — у lab2/app/, тести — у lab2/tests/.
+і lab1/docs/api-contract.md (далі API). Код — у lab2/app/, тести — у lab2/tests/ (зріз F — у lab4/).
 Усі маршрути, крім register і login, потребують токена.
 
 ## A. Облікові записи й токен
@@ -39,6 +39,17 @@
 - Читати: API — API-05 (query status, due, today); КД — §5.4, §5.5
 - Критерії: AC-04.9
 - Сценарії: T17, T18, T19
+
+## F. AI-рекомендація для справи (ЛР4, тека lab4/)
+- Код (lab4/app/): triage.py, triage_routes.py, providers.py; main.py — лише налаштування triage
+- Дані (lab4/data/): category_cards.json, triage-*.jsonl. Еталонні мітки не змінюй і не передавай класифікатору
+- Тести (lab4/tests/): test_lr4_triage.py; оцінювання: lab4/scripts/evaluate_triage.py
+- Читати: lab4/docs/requirements.md (FR-14, US-11), lab4/docs/api-contract.md (API-37–API-39); КД — §4 (порядок перевірок)
+- Критерії: AC-11.1–AC-11.6
+- Перевір зміст поради, а не лише формат: після кожного виду збою (invalid_output, timeout,
+  unavailable, disabled) категорія, пріоритет і підсумок відповідають саме цій заявці
+- Triage нічого не записує: порівняй повний дамп бази до й після; needs_review завжди true
+- Не змінюй правила під контрольний набір і не оцінюй підсумки замість людини
 
 ## Наскрізні сценарії (не прив'язані до одного зрізу)
 - T20 — дані переживають перезапуск (повторний create_app на тому самому файлі БД)
