@@ -1,16 +1,41 @@
 {
-  "n": 20,
-  "category_correct": 20,
-  "priority_correct": 20,
-  "both_correct": 20,
-  "hit2_correct": 20,
-  "category_accuracy": 1.0,
-  "priority_accuracy": 1.0,
-  "both_accuracy": 1.0,
-  "hit_at_2": 1.0,
-  "schema_valid_rate": "N/A",
-  "fallback_rate": 1.0,
-  "provider_calls": 0,
-  "latency_median_ms": 0.0134,
-  "latency_max_ms": 0.0996
+  "metrics": {
+    "rules_version": "letters-rules-v4",
+    "n": 20,
+    "correct": {
+      "category": 20,
+      "priority": 20,
+      "deadline": 20,
+      "dates": 20,
+      "documents": 19,
+      "category_and_priority": 20,
+      "all_fields": 19,
+      "hit_at_2": 20
+    },
+    "accuracy": {
+      "category": 1.0,
+      "priority": 1.0,
+      "deadline": 1.0,
+      "dates": 1.0,
+      "documents": 0.95,
+      "category_and_priority": 1.0,
+      "all_fields": 0.95,
+      "hit_at_2": 1.0
+    },
+    "schema_valid_rate": "N/A",
+    "fallback_rate": 1.0,
+    "provider_calls": 0,
+    "latency_median_ms": 0.23995,
+    "latency_max_ms": 0.3362
+  },
+  "errors": [
+    {
+      "id": "PT-20",
+      "field": "documents",
+      "expected": [
+        "відзив"
+      ],
+      "actual": []
+    }
+  ]
 }

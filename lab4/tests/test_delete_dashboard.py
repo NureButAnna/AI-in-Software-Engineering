@@ -288,3 +288,14 @@ def test_t16_dashboard_shows_only_own_data(client, auth, make_user, db, add_case
     assert ids(body["overdue_cases"]) == [mine] and ids(body["due_reminders"]) == [my_reminder]
     other_body = dashboard(client, other)
     assert [c["title"] for c in other_body["overdue_cases"]] == ["Чужа"]
+
+
+def test_review_dashboard_max_date_has_no_overflow(client, auth, add_case):
+    due_now = add_case(title="Останній день", deadline="9999-12-31")
+    expired = add_case(title="Вчора", deadline="9999-12-30")
+    add_case(title="Кінцева", deadline="9999-12-31", status="APPROVED")
+    add_case(title="Без дедлайну")
+    response = client.get(DASHBOARD, params={"today": "9999-12-31"}, headers=auth)
+    assert response.status_code == 200
+    assert [c["id"] for c in response.json()["upcoming_cases"]] == [due_now]
+    assert [c["id"] for c in response.json()["overdue_cases"]] == [expired]

@@ -35,11 +35,6 @@ class DuplicateEmail(DomainError):
     message = "Користувач із таким email уже існує"
 
 
-class InvalidStateTransition(DomainError):
-    code = "INVALID_STATE_TRANSITION"
-    message = "Операція заборонена для поточного статусу справи"
-
-
 class ValidationFailed(DomainError):
     code = "VALIDATION_ERROR"
     message = "Некоректні вхідні дані"

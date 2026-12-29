@@ -1,427 +1,734 @@
 [
   {
-    "id": "TRI-01",
-    "run_id": "rules-v1",
+    "id": "PT-01",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "frontend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "university",
     "expected_priority": "high",
-    "category": "frontend",
+    "expected_deadline": "2027-03-10",
+    "expected_dates": [
+      {
+        "date": "2027-03-10",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "атестат",
+      "сертифікат НМТ"
+    ],
+    "category": "university",
     "priority": "high",
-    "summary": "Прозорий шар перекриває кнопку створення у всіх користувачів. Заявки створити неможливо; обхідного шляху немає.",
+    "summary": "Документи: атестат, сертифікат НМТ. Дедлайн: 10.03.2027.",
+    "documents": [
+      "атестат",
+      "сертифікат НМТ"
+    ],
+    "dates": [
+      {
+        "date": "2027-03-10",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-03-10",
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0996,
+    "latency_ms": 0.3362,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-FRONTEND"
+      "C-UNIVERSITY"
     ]
   },
   {
-    "id": "TRI-02",
-    "run_id": "rules-v1",
+    "id": "PT-02",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "frontend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "university",
     "expected_priority": "medium",
-    "category": "frontend",
+    "expected_deadline": "2027-04-30",
+    "expected_dates": [
+      {
+        "date": "2027-04-30",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "договір про навчання"
+    ],
+    "category": "university",
     "priority": "medium",
-    "summary": "На телефоні список виходить за межі екрана. На комп’ютері всі заявки можна переглянути.",
+    "summary": "Документи: договір про навчання. Дедлайн: 30.04.2027.",
+    "documents": [
+      "договір про навчання"
+    ],
+    "dates": [
+      {
+        "date": "2027-04-30",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-04-30",
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0158,
+    "latency_ms": 0.226,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-FRONTEND"
+      "C-UNIVERSITY"
     ]
   },
   {
-    "id": "TRI-03",
-    "run_id": "rules-v1",
+    "id": "PT-03",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "frontend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "university",
     "expected_priority": "low",
-    "category": "frontend",
+    "expected_deadline": null,
+    "expected_dates": [
+      {
+        "date": "2027-02-20",
+        "kind": "other"
+      }
+    ],
+    "expected_documents": [
+      "заява"
+    ],
+    "category": "university",
     "priority": "low",
-    "summary": "Колір рамки кнопки відрізняється від макета. Кнопка та всі інші функції працюють.",
+    "summary": "Університет отримав вашу заяву від 20 лютого 2027 року. Наразі від вас нічого не потрібно.",
+    "documents": [
+      "заява"
+    ],
+    "dates": [
+      {
+        "date": "2027-02-20",
+        "kind": "other"
+      }
+    ],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.014,
+    "latency_ms": 0.2604,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-FRONTEND"
+      "C-UNIVERSITY"
     ]
   },
   {
-    "id": "TRI-04",
-    "run_id": "rules-v1",
+    "id": "PT-04",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "frontend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "university",
     "expected_priority": "medium",
-    "category": "frontend",
+    "expected_deadline": null,
+    "expected_dates": [],
+    "expected_documents": [
+      "довідка про склад сім’ї"
+    ],
+    "category": "university",
     "priority": "medium",
-    "summary": "У формі неможливо перейти до поля клавішею Tab, але вибір мишею працює.",
+    "summary": "Документи: довідка про склад сім’ї. Строк у листі не вказано.",
+    "documents": [
+      "довідка про склад сім’ї"
+    ],
+    "dates": [],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0127,
+    "latency_ms": 0.2759,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-FRONTEND"
+      "C-UNIVERSITY"
     ]
   },
   {
-    "id": "TRI-05",
-    "run_id": "rules-v1",
+    "id": "PT-05",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "frontend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "university",
+    "expected_priority": "high",
+    "expected_deadline": "2027-02-25",
+    "expected_dates": [
+      {
+        "date": "2027-02-25",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "квитанція"
+    ],
+    "category": "university",
+    "priority": "high",
+    "summary": "Документи: квитанція про сплату. Дедлайн минув: 25.02.2027.",
+    "documents": [
+      "квитанція"
+    ],
+    "dates": [
+      {
+        "date": "2027-02-25",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-02-25",
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.2429,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-UNIVERSITY"
+    ]
+  },
+  {
+    "id": "PT-06",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "visa",
+    "expected_priority": "high",
+    "expected_deadline": null,
+    "expected_dates": [
+      {
+        "date": "2027-03-09",
+        "kind": "event"
+      }
+    ],
+    "expected_documents": [
+      "закордонний паспорт",
+      "фотографія"
+    ],
+    "category": "visa",
+    "priority": "high",
+    "summary": "Документи: закордонний паспорт, фотографія. Призначено на 09.03.2027.",
+    "documents": [
+      "закордонний паспорт",
+      "фотографія"
+    ],
+    "dates": [
+      {
+        "date": "2027-03-09",
+        "kind": "event"
+      }
+    ],
+    "deadline": null,
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.2784,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-VISA"
+    ]
+  },
+  {
+    "id": "PT-07",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "visa",
+    "expected_priority": "medium",
+    "expected_deadline": "2027-05-15",
+    "expected_dates": [
+      {
+        "date": "2027-05-15",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "лист про зарахування"
+    ],
+    "category": "visa",
+    "priority": "medium",
+    "summary": "Документи: лист про зарахування. Дедлайн: 15.05.2027.",
+    "documents": [
+      "лист про зарахування"
+    ],
+    "dates": [
+      {
+        "date": "2027-05-15",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-05-15",
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.3167,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-UNIVERSITY",
+      "C-VISA"
+    ]
+  },
+  {
+    "id": "PT-08",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "visa",
     "expected_priority": "low",
-    "category": "frontend",
+    "expected_deadline": null,
+    "expected_dates": [
+      {
+        "date": "2028-09-01",
+        "kind": "other"
+      }
+    ],
+    "expected_documents": [
+      "паспорт"
+    ],
+    "category": "visa",
     "priority": "low",
-    "summary": "Іконка коментаря трохи зміщена відносно тексту; читання й додавання коментарів працюють.",
+    "summary": "Візу видано. Вона дійсна до 01.09.2028. Паспорт уже надіслано вам кур’єром.",
+    "documents": [
+      "паспорт"
+    ],
+    "dates": [
+      {
+        "date": "2028-09-01",
+        "kind": "other"
+      }
+    ],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0134,
+    "latency_ms": 0.209,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-FRONTEND"
+      "C-VISA"
     ]
   },
   {
-    "id": "TRI-06",
-    "run_id": "rules-v1",
+    "id": "PT-09",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "backend",
-    "expected_priority": "high",
-    "category": "backend",
-    "priority": "high",
-    "summary": "API створення повертає HTTP 500 для всіх користувачів. Створення недоступне, альтернативи немає.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.0114,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-BACKEND"
-    ]
-  },
-  {
-    "id": "TRI-07",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "backend",
-    "expected_priority": "high",
-    "category": "backend",
-    "priority": "high",
-    "summary": "Після успішного збереження записи зникають з бази. Підтверджено втрату даних.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.0098,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-BACKEND"
-    ]
-  },
-  {
-    "id": "TRI-08",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "backend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "visa",
     "expected_priority": "medium",
-    "category": "backend",
+    "expected_deadline": null,
+    "expected_dates": [],
+    "expected_documents": [
+      "анкета",
+      "довідка про доходи"
+    ],
+    "category": "visa",
     "priority": "medium",
-    "summary": "Серверний CSV-експорт великого звіту падає. Експорт частинами працює.",
+    "summary": "Документи: довідка про доходи. Строк: якнайшвидше, точної дати немає.",
+    "documents": [
+      "анкета",
+      "довідка про доходи"
+    ],
+    "dates": [],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0277,
+    "latency_ms": 0.2678,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-BACKEND"
+      "C-VISA"
     ]
   },
   {
-    "id": "TRI-09",
-    "run_id": "rules-v1",
+    "id": "PT-10",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "backend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "visa",
+    "expected_priority": "high",
+    "expected_deadline": "2027-03-15",
+    "expected_dates": [
+      {
+        "date": "2027-03-15",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "страховий поліс"
+    ],
+    "category": "visa",
+    "priority": "high",
+    "summary": "Документи: страховий поліс. Дедлайн: 15.03.2027.",
+    "documents": [
+      "страховий поліс"
+    ],
+    "dates": [
+      {
+        "date": "2027-03-15",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-03-15",
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.2044,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-VISA",
+      "C-OTHER"
+    ]
+  },
+  {
+    "id": "PT-11",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "employment",
+    "expected_priority": "high",
+    "expected_deadline": null,
+    "expected_dates": [
+      {
+        "date": "2027-03-04",
+        "kind": "event"
+      }
+    ],
+    "expected_documents": [
+      "диплом"
+    ],
+    "category": "employment",
+    "priority": "high",
+    "summary": "Документи: диплом. Призначено на 04.03.2027.",
+    "documents": [
+      "диплом"
+    ],
+    "dates": [
+      {
+        "date": "2027-03-04",
+        "kind": "event"
+      }
+    ],
+    "deadline": null,
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.2076,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-EMPLOYMENT"
+    ]
+  },
+  {
+    "id": "PT-12",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "employment",
     "expected_priority": "medium",
-    "category": "backend",
+    "expected_deadline": "2027-03-16",
+    "expected_dates": [
+      {
+        "date": "2027-03-16",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "ідентифікаційний код",
+      "паспорт",
+      "трудовий договір"
+    ],
+    "category": "employment",
     "priority": "medium",
-    "summary": "API фільтрації повертає зайві заявки. Користувач може вручну вибрати потрібні у загальному списку.",
+    "summary": "Документи: ідентифікаційний код, паспорт, трудовий договір. Дедлайн: 16.03.2027.",
+    "documents": [
+      "ідентифікаційний код",
+      "паспорт",
+      "трудовий договір"
+    ],
+    "dates": [
+      {
+        "date": "2027-03-16",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-03-16",
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0121,
+    "latency_ms": 0.2922,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-BACKEND"
+      "C-EMPLOYMENT"
     ]
   },
   {
-    "id": "TRI-10",
-    "run_id": "rules-v1",
+    "id": "PT-13",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "backend",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "employment",
+    "expected_priority": "medium",
+    "expected_deadline": null,
+    "expected_dates": [],
+    "expected_documents": [],
+    "category": "employment",
+    "priority": "medium",
+    "summary": "Роботодавець чекає на робочу візу, щоб підтвердити дату виходу. Повідомте відділ кадрів, коли її отримаєте. Строк у листі не вказано.",
+    "documents": [],
+    "dates": [],
+    "deadline": null,
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.2738,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-EMPLOYMENT",
+      "C-VISA"
+    ]
+  },
+  {
+    "id": "PT-14",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "employment",
     "expected_priority": "low",
-    "category": "backend",
+    "expected_deadline": null,
+    "expected_dates": [],
+    "expected_documents": [
+      "мотиваційний лист",
+      "резюме"
+    ],
+    "category": "employment",
     "priority": "low",
-    "summary": "API повертає зайвий крайній пробіл у необов’язковому текстовому полі; клієнт його ігнорує, робота не порушена.",
+    "summary": "На жаль, вакансію закрито. Ми збережемо ваше резюме та мотиваційний лист на майбутнє.",
+    "documents": [
+      "мотиваційний лист",
+      "резюме"
+    ],
+    "dates": [],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0134,
+    "latency_ms": 0.2037,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-BACKEND"
+      "C-EMPLOYMENT"
     ]
   },
   {
-    "id": "TRI-11",
-    "run_id": "rules-v1",
+    "id": "PT-15",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "account",
-    "expected_priority": "high",
-    "category": "account",
-    "priority": "high",
-    "summary": "Усі користувачі втратили можливість входу. Скидання пароля не допомагає, обхідного шляху немає.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.011,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-ACCOUNT"
-    ]
-  },
-  {
-    "id": "TRI-12",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "account",
-    "expected_priority": "medium",
-    "category": "account",
-    "priority": "medium",
-    "summary": "Посилання для скидання пароля одного користувача прострочене. Повторний запит надсилає робоче посилання.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.0092,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-ACCOUNT"
-    ]
-  },
-  {
-    "id": "TRI-13",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "account",
-    "expected_priority": "high",
-    "category": "account",
-    "priority": "high",
-    "summary": "Після входу користувач бачить чужі приватні заявки. Порушення розмежування доступу підтверджено.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.0079,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-ACCOUNT"
-    ]
-  },
-  {
-    "id": "TRI-14",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "account",
-    "expected_priority": "medium",
-    "category": "account",
-    "priority": "medium",
-    "summary": "Один учасник не має потрібного дозволу. Решта команди може виконати дію замість нього.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.0094,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-ACCOUNT"
-    ]
-  },
-  {
-    "id": "TRI-15",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "account",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "employment",
     "expected_priority": "low",
-    "category": "account",
+    "expected_deadline": null,
+    "expected_dates": [
+      {
+        "date": "2027-02-26",
+        "kind": "other"
+      }
+    ],
+    "expected_documents": [
+      "трудова книжка"
+    ],
+    "category": "employment",
     "priority": "low",
-    "summary": "Лист про скидання пароля надходить двічі; обидва посилання справні, доступ і робота не порушені.",
+    "summary": "Відділ кадрів підтверджує отримання трудової книжки 26.02.2027. Оформлення завершено.",
+    "documents": [
+      "трудова книжка"
+    ],
+    "dates": [
+      {
+        "date": "2027-02-26",
+        "kind": "other"
+      }
+    ],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0168,
+    "latency_ms": 0.2019,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-ACCOUNT"
+      "C-EMPLOYMENT"
     ]
   },
   {
-    "id": "TRI-16",
-    "run_id": "rules-v1",
+    "id": "PT-16",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
     "expected_category": "other",
-    "expected_priority": "low",
+    "expected_priority": "high",
+    "expected_deadline": null,
+    "expected_dates": [
+      {
+        "date": "2027-03-02",
+        "kind": "event"
+      }
+    ],
+    "expected_documents": [
+      "свідоцтво про народження"
+    ],
     "category": "other",
-    "priority": "low",
-    "summary": "У FAQ є помилка в назві розділу; зміст інструкції правильний і застосунок працює.",
+    "priority": "high",
+    "summary": "Документи: свідоцтво про народження. Призначено на 02.03.2027.",
+    "documents": [
+      "свідоцтво про народження"
+    ],
+    "dates": [
+      {
+        "date": "2027-03-02",
+        "kind": "event"
+      }
+    ],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0154,
+    "latency_ms": 0.2704,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
@@ -432,50 +739,44 @@
     ]
   },
   {
-    "id": "TRI-17",
-    "run_id": "rules-v1",
+    "id": "PT-17",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "other",
-    "expected_priority": "low",
-    "category": "other",
-    "priority": "low",
-    "summary": "Просимо додати нову можливість експорту у PDF. Наявних несправностей немає.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.0149,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-OTHER"
-    ]
-  },
-  {
-    "id": "TRI-18",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
     "expected_category": "other",
     "expected_priority": "medium",
+    "expected_deadline": "2027-05-31",
+    "expected_dates": [
+      {
+        "date": "2027-05-31",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "страховий поліс"
+    ],
     "category": "other",
     "priority": "medium",
-    "summary": "Система іноді поводиться некоректно. Компонент, дії та наслідки не уточнено.",
+    "summary": "Документи: страховий поліс. Дедлайн: 31.05.2027.",
+    "documents": [
+      "страховий поліс"
+    ],
+    "dates": [
+      {
+        "date": "2027-05-31",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-05-31",
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0144,
+    "latency_ms": 0.2212,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
@@ -486,50 +787,120 @@
     ]
   },
   {
-    "id": "TRI-19",
-    "run_id": "rules-v1",
+    "id": "PT-18",
+    "run_id": "letters-rules-v4",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "other",
-    "expected_priority": "high",
-    "category": "other",
-    "priority": "high",
-    "summary": "Підтверджено повну недоступність продукту всім користувачам без обхідного шляху. Технічна причина невідома.",
-    "source": "rule_based",
-    "fallback_used": true,
-    "error_code": "disabled",
-    "needs_review": true,
-    "retrieved_card_ids": [],
-    "latency_ms": 0.0123,
-    "provider_calls": 0,
-    "raw_valid": "N/A",
-    "valid_responses": 0,
-    "actions": [],
-    "raw_outputs": [],
-    "selected_card_ids": [
-      "C-OTHER"
-    ]
-  },
-  {
-    "id": "TRI-20",
-    "run_id": "rules-v1",
-    "algorithm": "basic",
-    "provider": "disabled",
-    "model": "N/A",
-    "prompt_version": "v1",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
     "expected_category": "other",
     "expected_priority": "low",
+    "expected_deadline": null,
+    "expected_dates": [
+      {
+        "date": "2027-04-01",
+        "kind": "other"
+      }
+    ],
+    "expected_documents": [],
     "category": "other",
     "priority": "low",
-    "summary": "Хотілося б мати коротшу інструкцію з початку роботи. Збоїв або блокування немає.",
+    "summary": "Бібліотека змінила графік роботи з 1 квітня 2027 року. Для читачів нічого не змінюється.",
+    "documents": [],
+    "dates": [
+      {
+        "date": "2027-04-01",
+        "kind": "other"
+      }
+    ],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0139,
+    "latency_ms": 0.2262,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-OTHER"
+    ]
+  },
+  {
+    "id": "PT-19",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "other",
+    "expected_priority": "medium",
+    "expected_deadline": null,
+    "expected_dates": [],
+    "expected_documents": [],
+    "category": "other",
+    "priority": "medium",
+    "summary": "Просимо надати відсутній документ. Який саме, уточніть у спеціаліста. Строк у листі не вказано.",
+    "documents": [],
+    "dates": [],
+    "deadline": null,
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.2278,
+    "provider_calls": 0,
+    "raw_valid": "N/A",
+    "valid_responses": 0,
+    "actions": [],
+    "raw_outputs": [],
+    "selected_card_ids": [
+      "C-OTHER"
+    ]
+  },
+  {
+    "id": "PT-20",
+    "run_id": "letters-rules-v4",
+    "algorithm": "basic",
+    "provider": "disabled",
+    "model": "N/A",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v4",
+    "expected_category": "other",
+    "expected_priority": "high",
+    "expected_deadline": "2027-03-05",
+    "expected_dates": [
+      {
+        "date": "2027-03-05",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "відзив"
+    ],
+    "category": "other",
+    "priority": "high",
+    "summary": "Суд вимагає подати відзив до 5 березня. У разі пропуску строку справу розглянуть без вас.",
+    "documents": [],
+    "dates": [
+      {
+        "date": "2027-03-05",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-03-05",
+    "source": "rule_based",
+    "fallback_used": true,
+    "error_code": "disabled",
+    "needs_review": true,
+    "retrieved_card_ids": [],
+    "latency_ms": 0.237,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,

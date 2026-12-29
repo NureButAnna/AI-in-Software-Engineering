@@ -10,9 +10,9 @@ from fastapi import FastAPI
 from sqlalchemy.orm import sessionmaker
 
 from app.database import create_db_engine, init_db, resolve_db_path
+from app.providers import demo_mock
 from app.routes import install_error_handlers, router
 from app.triage_routes import router as triage_router
-from app.providers import MockLLM
 
 
 def create_app(db_path: str | Path | None = None, secret_key: str | None = None, *, provider_mode=None, algorithm=None, provider_factory=None, trace_sink=None) -> FastAPI:
@@ -37,20 +37,9 @@ def create_app(db_path: str | Path | None = None, secret_key: str | None = None,
     if app.state.triage_mode not in ("disabled", "mock") or app.state.triage_algorithm not in ("basic", "agent"):
         raise ValueError("Invalid triage configuration")
     # Для демонстрації mock без мережі: явно задана відповідь або помилка.
-    def demo_mock():
-        scenario = os.getenv("PAPERTRAIL_MOCK_SCENARIO", "valid")
-        if scenario == "timeout":
-            return MockLLM(TimeoutError())
-        if scenario == "invalid":
-            return MockLLM("{")
-        import json
-        suggestion = {"category": "frontend", "priority": "low", "summary": "Колір рамки відрізняється від макета."}
-        if app.state.triage_algorithm == "agent":
-            if scenario == "lookup":
-                return MockLLM(json.dumps({"action": "lookup_card", "card_id": "C-ACCOUNT"}), json.dumps({"action": "finish", "suggestion": {"category": "account", "priority": "high", "summary": "Порушення доступу до приватних заявок."}}, ensure_ascii=False))
-            return MockLLM(json.dumps({"action": "finish", "suggestion": suggestion}, ensure_ascii=False))
-        return MockLLM(json.dumps(suggestion, ensure_ascii=False))
-    app.state.triage_provider_factory = provider_factory or demo_mock
+    app.state.triage_provider_factory = provider_factory or (
+        lambda: demo_mock(os.getenv("PAPERTRAIL_MOCK_SCENARIO", "valid"), app.state.triage_algorithm)
+    )
     app.state.triage_trace_sink = trace_sink
     install_error_handlers(app)
     app.include_router(router)

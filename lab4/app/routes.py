@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
-from fastapi import APIRouter, Body, Depends, FastAPI, Path, Request
+from fastapi import APIRouter, Depends, FastAPI, Path, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -17,11 +18,11 @@ from app.errors import (
     DomainError,
     DuplicateEmail,
     InvalidCredentials,
-    InvalidStateTransition,
     NotFound,
     ValidationFailed,
 )
-from app.models import User
+from app.models import Case, CaseStatus, User
+from app.predicates import DUE_VALUES
 
 router = APIRouter(prefix="/api/v1")
 _bearer = HTTPBearer(auto_error=False)
@@ -31,7 +32,6 @@ _HTTP_STATUS: dict[type[DomainError], int] = {
     InvalidCredentials: 401,
     NotFound: 404,
     DuplicateEmail: 409,
-    InvalidStateTransition: 409,
     ValidationFailed: 422,
 }
 
@@ -73,13 +73,34 @@ def install_error_handlers(app: FastAPI) -> None:
 
 
 def _body_doc(model):
-    """Схема тіла для Swagger: тіло приймається як dict (щоб помилки мали формат контракту), але документується моделлю."""
+    """Схема тіла для Swagger: тіло читає json_body (щоб зберегти порядок перевірок), а документує модель."""
     return {
         "requestBody": {
             "required": True,
             "content": {"application/json": {"schema": model.model_json_schema()}},
         }
     }
+
+
+def _errors(*codes: int) -> dict[int | str, dict[str, Any]]:
+    """Відповіді з помилками для Swagger у формі контракту."""
+    return {code: {"model": schemas.ErrorResponse} for code in codes}
+
+
+def _query(name: str, schema: dict[str, Any], *, required: bool = False) -> dict[str, Any]:
+    return {"name": name, "in": "query", "required": required, "schema": schema}
+
+
+_DATE_SCHEMA = {"type": "string", "format": "date"}
+# Параметри перевіряє schemas.parse_*; тут — лише їх опис для Swagger.
+_CASES_QUERY = {
+    "parameters": [
+        _query("status", {"type": "string", "enum": [s.value for s in CaseStatus]}),
+        _query("due", {"type": "string", "enum": list(DUE_VALUES)}),
+        _query("today", {**_DATE_SCHEMA, "description": "Обов'язковий разом із due"}),
+    ]
+}
+_DASHBOARD_QUERY = {"parameters": [_query("today", _DATE_SCHEMA, required=True)]}
 
 
 def get_db(request: Request):
@@ -101,8 +122,53 @@ def current_user(
     return user
 
 
-@router.post("/auth/register", status_code=201, response_model=schemas.UserResponse, tags=["auth"], openapi_extra=_body_doc(schemas.RegisterRequest))
-def register(payload: dict[str, Any] = Body(...), db: Session = Depends(get_db)):
+def owned_case(
+    request: Request,
+    case_id: int = Path(gt=0),
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+) -> Case:
+    """Токен → існування й власник → відсутність query-параметрів."""
+    case = services.get_owned_case(db, user.id, case_id)
+    schemas.reject_query(request.query_params)
+    return case
+
+
+async def json_body(request: Request) -> Any:
+    """Читає JSON-тіло. FastAPI розбирає Body(...) раніше за залежності, тобто раніше за 401 і 404."""
+    schemas.reject_query(request.query_params)
+    content_type = request.headers.get("content-type", "").split(";")[0].strip().lower()
+    if content_type != "application/json":
+        raise ValidationFailed(
+            details=[{"field": "body", "message": "Очікується Content-Type: application/json"}]
+        )
+    try:
+        return json.loads(await request.body())
+    except (ValueError, RecursionError):
+        raise ValidationFailed(
+            details=[{"field": "body", "message": "Некоректний JSON"}]
+        ) from None
+
+
+async def authorized_body(request: Request, _user: User = Depends(current_user)) -> Any:
+    """Тіло запиту після перевірки токена."""
+    return await json_body(request)
+
+
+async def owned_case_body(request: Request, _case: Case = Depends(owned_case)) -> Any:
+    """Тіло запиту після перевірки токена, існування справи та її власника."""
+    return await json_body(request)
+
+
+@router.post(
+    "/auth/register",
+    status_code=201,
+    response_model=schemas.UserResponse,
+    tags=["auth"],
+    openapi_extra=_body_doc(schemas.RegisterRequest),
+    responses=_errors(409, 422),
+)
+def register(payload: Any = Depends(json_body), db: Session = Depends(get_db)):
     data = schemas.validate(schemas.RegisterRequest, payload)
     user = services.register_user(db, data.email, data.password)
     return schemas.UserResponse(
@@ -110,9 +176,15 @@ def register(payload: dict[str, Any] = Body(...), db: Session = Depends(get_db))
     )
 
 
-@router.post("/auth/login", response_model=schemas.TokenResponse, tags=["auth"], openapi_extra=_body_doc(schemas.LoginRequest))
+@router.post(
+    "/auth/login",
+    response_model=schemas.TokenResponse,
+    tags=["auth"],
+    openapi_extra=_body_doc(schemas.LoginRequest),
+    responses=_errors(401, 422),
+)
 def login(
-    request: Request, payload: dict[str, Any] = Body(...), db: Session = Depends(get_db)
+    request: Request, payload: Any = Depends(json_body), db: Session = Depends(get_db)
 ):
     data = schemas.validate(schemas.LoginRequest, payload)
     user = services.authenticate(db, data.email, data.password)
@@ -120,9 +192,16 @@ def login(
     return schemas.TokenResponse(access_token=token)
 
 
-@router.post("/cases", status_code=201, response_model=schemas.CaseResponse, tags=["cases"], openapi_extra=_body_doc(schemas.CaseCreate))
+@router.post(
+    "/cases",
+    status_code=201,
+    response_model=schemas.CaseResponse,
+    tags=["cases"],
+    openapi_extra=_body_doc(schemas.CaseCreate),
+    responses=_errors(401, 422),
+)
 def create_case(
-    payload: dict[str, Any] = Body(...),
+    payload: Any = Depends(authorized_body),
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
@@ -131,7 +210,13 @@ def create_case(
     return schemas.CaseResponse.from_case(case)
 
 
-@router.get("/cases", response_model=list[schemas.CaseResponse], tags=["cases"])
+@router.get(
+    "/cases",
+    response_model=list[schemas.CaseResponse],
+    tags=["cases"],
+    responses=_errors(401, 422),
+    openapi_extra=_CASES_QUERY,
+)
 def list_cases(
     request: Request, user: User = Depends(current_user), db: Session = Depends(get_db)
 ):
@@ -140,58 +225,79 @@ def list_cases(
     return [schemas.CaseResponse.from_case(c) for c in cases]
 
 
-@router.get("/cases/{case_id}", response_model=schemas.CaseDetailsResponse, tags=["cases"])
+@router.get(
+    "/cases/{case_id}",
+    response_model=schemas.CaseDetailsResponse,
+    tags=["cases"],
+    responses=_errors(401, 404, 422),
+)
 def get_case(
-    case_id: int = Path(gt=0),
-    user: User = Depends(current_user),
+    case: Case = Depends(owned_case),
     db: Session = Depends(get_db),
 ):
-    case = services.get_owned_case(db, user.id, case_id)
     related = services.case_details(db, case)
     return schemas.CaseDetailsResponse(
         **schemas.CaseResponse.from_case(case).model_dump(), **related
     )
 
 
-@router.patch("/cases/{case_id}", response_model=schemas.CaseResponse, tags=["cases"], openapi_extra=_body_doc(schemas.CasePatch))
+@router.patch(
+    "/cases/{case_id}",
+    response_model=schemas.CaseResponse,
+    tags=["cases"],
+    openapi_extra=_body_doc(schemas.CasePatch),
+    responses=_errors(401, 404, 422),
+)
 def patch_case(
-    case_id: int = Path(gt=0),
-    payload: dict[str, Any] = Body(...),
-    user: User = Depends(current_user),
+    case: Case = Depends(owned_case),
+    payload: Any = Depends(owned_case_body),
     db: Session = Depends(get_db),
 ):
-    # Порядок перевірок: токен → існування й власник → коректність даних → дозволеність статусом.
-    case = services.get_owned_case(db, user.id, case_id)
+    # Порядок перевірок: токен → існування й власник → коректність query та даних.
     data = schemas.validate(schemas.CasePatch, payload)
     case = services.update_case(db, case, data.model_dump(exclude_unset=True))
     return schemas.CaseResponse.from_case(case)
 
 
-@router.patch("/cases/{case_id}/status", response_model=schemas.CaseResponse, tags=["cases"], openapi_extra=_body_doc(schemas.StatusChange))
+@router.patch(
+    "/cases/{case_id}/status",
+    response_model=schemas.CaseResponse,
+    tags=["cases"],
+    openapi_extra=_body_doc(schemas.StatusChange),
+    responses=_errors(401, 404, 422),
+)
 def patch_case_status(
-    case_id: int = Path(gt=0),
-    payload: dict[str, Any] = Body(...),
-    user: User = Depends(current_user),
+    case: Case = Depends(owned_case),
+    payload: Any = Depends(owned_case_body),
     db: Session = Depends(get_db),
 ):
-    case = services.get_owned_case(db, user.id, case_id)
     data = schemas.validate(schemas.StatusChange, payload)
     case = services.change_status(db, case, data.status)
     return schemas.CaseResponse.from_case(case)
 
 
-@router.delete("/cases/{case_id}", status_code=204, response_class=Response, tags=["cases"])
+@router.delete(
+    "/cases/{case_id}",
+    status_code=204,
+    response_class=Response,
+    tags=["cases"],
+    responses=_errors(401, 404, 422),
+)
 def delete_case(
-    case_id: int = Path(gt=0),
-    user: User = Depends(current_user),
+    case: Case = Depends(owned_case),
     db: Session = Depends(get_db),
 ):
-    case = services.get_owned_case(db, user.id, case_id)
     services.delete_case(db, case)
     return Response(status_code=204)
 
 
-@router.get("/dashboard", response_model=schemas.DashboardResponse, tags=["dashboard"])
+@router.get(
+    "/dashboard",
+    response_model=schemas.DashboardResponse,
+    tags=["dashboard"],
+    responses=_errors(401, 422),
+    openapi_extra=_DASHBOARD_QUERY,
+)
 def get_dashboard(
     request: Request, user: User = Depends(current_user), db: Session = Depends(get_db)
 ):

@@ -1,47 +1,72 @@
 [
   {
-    "id": "TRI-03",
-    "summary": "Колір рамки кнопки відрізняється від макета. Кнопка та всі інші функції працюють.",
+    "id": "PT-03",
+    "summary": "Університет отримав вашу заяву від 20 лютого 2027 року. Наразі від вас нічого не потрібно.",
     "source": "rule_based",
-    "ukrainian": "так",
-    "essence": "так",
-    "supported": "так",
-    "disputed_fragment": "немає"
+    "length": 90,
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "повністю повторює лист",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
-    "id": "TRI-07",
-    "summary": "Після успішного збереження записи зникають з бази. Підтверджено втрату даних.",
+    "id": "PT-05",
+    "summary": "Документи: квитанція про сплату. Дедлайн минув: 25.02.2027.",
     "source": "rule_based",
-    "ukrainian": "так",
-    "essence": "так",
-    "supported": "так",
-    "disputed_fragment": "немає"
+    "length": 59,
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
-    "id": "TRI-13",
-    "summary": "Після входу користувач бачить чужі приватні заявки. Порушення розмежування доступу підтверджено.",
+    "id": "PT-07",
+    "summary": "Документи: лист про зарахування. Дедлайн: 15.05.2027.",
     "source": "rule_based",
-    "ukrainian": "так",
-    "essence": "так",
-    "supported": "так",
-    "disputed_fragment": "немає"
+    "length": 53,
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
-    "id": "TRI-18",
-    "summary": "Система іноді поводиться некоректно. Компонент, дії та наслідки не уточнено.",
+    "id": "PT-09",
+    "summary": "Документи: довідка про доходи. Строк: якнайшвидше, точної дати немає.",
     "source": "rule_based",
-    "ukrainian": "так",
-    "essence": "так",
-    "supported": "так",
-    "disputed_fragment": "немає"
+    "length": 69,
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
-    "id": "TRI-19",
-    "summary": "Підтверджено повну недоступність продукту всім користувачам без обхідного шляху. Технічна причина невідома.",
+    "id": "PT-20",
+    "summary": "Суд вимагає подати відзив до 5 березня. У разі пропуску строку справу розглянуть без вас.",
     "source": "rule_based",
-    "ukrainian": "так",
-    "essence": "так",
-    "supported": "так",
-    "disputed_fragment": "немає"
+    "length": 89,
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   }
 ]
