@@ -66,7 +66,7 @@ def verify_token(token: str, secret: str, *, now: int | None = None) -> int | No
     try:
         user_id_raw, expires_raw, signature = token.split(".")
         payload = f"{user_id_raw}.{expires_raw}"
-        if not hmac.compare_digest(signature, _sign(payload, secret)):
+        if not hmac.compare_digest(signature.encode(), _sign(payload, secret).encode()):
             return None
         if int(expires_raw) <= int(now if now is not None else time.time()):
             return None

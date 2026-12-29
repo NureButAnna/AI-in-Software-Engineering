@@ -270,3 +270,63 @@ def test_t13_patch_routes_require_token(client, make_case, method_path):
     method, suffix = method_path
     response = getattr(client, method)(f"{CASES}/{case_id}{suffix}", json={"status": "SUBMITTED"})
     assert_error(response, 401, "AUTH_REQUIRED")
+
+
+@pytest.mark.parametrize(
+    "suffix,payload",
+    [("", {"title": "Змінена", "deadline": None}), ("/status", {"status": "APPROVED"})],
+)
+def test_review_patch_unknown_query_is_atomic(client, auth, make_case, db, suffix, payload):
+    case_id = make_case()
+    url = f"{CASES}/{case_id}"
+    before = client.get(url, headers=auth).json()
+    before_db = snapshot(db, case_id)
+    response = client.patch(f"{url}{suffix}?unexpected=1", json=payload, headers=auth)
+    error = assert_error(response, 422, "VALIDATION_ERROR")
+    assert error["details"][0]["field"] == "unexpected"
+    assert client.get(url, headers=auth).json() == before
+    assert snapshot(db, case_id) == before_db
+
+
+def test_review_unknown_query_does_not_override_auth_or_ownership(client, auth, make_case, make_user):
+    case_id = make_case()
+    url = f"{CASES}/{case_id}?unexpected=1"
+    body = {"title": "Змінена"}
+    assert client.patch(url, json=body).status_code == 401
+    other = make_user("other@example.com")
+    assert client.patch(url, json=body, headers=other).status_code == 404
+    assert client.patch(f"{CASES}/99999?unexpected=1", json=body, headers=auth).status_code == 404
+
+
+# --- Порядок перевірок: токен (401) → власник (404) → тіло (422) --------------
+
+BAD_BODIES = ["{", "", "null", "[1]", "42", '"text"', "[" * 100_000]
+
+
+@pytest.mark.parametrize("raw", BAD_BODIES, ids=range(len(BAD_BODIES)))
+@pytest.mark.parametrize("suffix", ["", "/status"])
+def test_t13_bad_body_is_checked_after_token_and_owner(client, auth, make_user, make_case, suffix, raw):
+    own = make_case()
+    other = make_user("other@example.com")
+    foreign = client.post(CASES, json={"title": "Чужа"}, headers=other).json()["id"]
+    json_type = {"Content-Type": "application/json"}
+
+    def patch(case_id, headers):
+        return client.patch(f"{CASES}/{case_id}{suffix}", content=raw, headers={**json_type, **headers})
+
+    assert_error(patch(own, {}), 401, "AUTH_REQUIRED")
+    assert_error(patch(foreign, auth), 404, "NOT_FOUND")
+    assert_error(patch(own, auth), 422, "VALIDATION_ERROR")
+
+
+def test_t07_create_with_malformed_body_requires_token_first(client, auth):
+    headers = {"Content-Type": "application/json"}
+    assert_error(client.post(CASES, content="{", headers=headers), 401, "AUTH_REQUIRED")
+    assert_error(client.post(CASES, content="{", headers={**headers, **auth}), 422, "VALIDATION_ERROR")
+
+
+@pytest.mark.parametrize("content_type", [None, "text/plain"])
+def test_t07_body_must_be_declared_as_json(client, auth, content_type):
+    headers = dict(auth) if content_type is None else {**auth, "Content-Type": content_type}
+    response = client.post(CASES, content='{"title": "A"}', headers=headers)
+    assert_error(response, 422, "VALIDATION_ERROR")

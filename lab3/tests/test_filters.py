@@ -170,3 +170,30 @@ def test_t19_filters_apply_only_to_own_cases(client, auth, make_user, seed):
 
 def test_t19_invalid_query_requires_token_first(client):
     assert_error(client.get(f"{CASES}?status=DONE"), 401, "AUTH_REQUIRED")
+
+
+@pytest.mark.parametrize(
+    "today,expected",
+    [
+        ("9999-12-17", ["Максимальна дата"]),
+        ("9999-12-18", ["Максимальна дата"]),
+        ("9999-12-31", ["Максимальна дата"]),
+        ("9999-12-16", []),
+    ],
+)
+def test_review_upcoming_filter_max_date_has_no_overflow(client, auth, today, expected):
+    assert client.post(
+        CASES, headers=auth, json={"title": "Максимальна дата", "deadline": "9999-12-31"}
+    ).status_code == 201
+    response = client.get(CASES, params={"due": "upcoming", "today": today}, headers=auth)
+    assert response.status_code == 200
+    assert [case["title"] for case in response.json()] == expected
+
+
+def test_t18_upcoming_near_the_end_of_calendar(client, auth):
+    created = client.post(CASES, json={"title": "Межа", "deadline": "9999-12-31"}, headers=auth).json()
+    listed = client.get(CASES, params={"due": "upcoming", "today": "9999-12-20"}, headers=auth)
+    assert listed.status_code == 200 and [c["id"] for c in listed.json()] == [created["id"]]
+    board = client.get("/api/v1/dashboard", params={"today": "9999-12-20"}, headers=auth)
+    assert board.status_code == 200
+    assert [c["id"] for c in board.json()["upcoming_cases"]] == [created["id"]]
