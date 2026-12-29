@@ -18,7 +18,14 @@
     "summary": "Документи: квитанція про сплату. Дедлайн минув: 25.02.2027.",
     "source": "rule_based",
     "length": 59,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "PT-07",
@@ -39,13 +46,27 @@
     "summary": "Документи: довідка про доходи. Строк: якнайшвидше, точної дати немає.",
     "source": "rule_based",
     "length": 69,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "PT-20",
     "summary": "Суд вимагає подати відзив до 5 березня. У разі пропуску строку справу розглянуть без вас.",
     "source": "rule_based",
     "length": 89,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   }
 ]
