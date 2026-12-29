@@ -1,6 +1,8 @@
---- a/services.py
-+++ b/services.py
-@@ -73,7 +73,7 @@
+diff --git b/app/services.py a/app/services.py
+index c8584eb..912017c 100644
+--- b/app/services.py
++++ a/app/services.py
+@@ -76,7 +76,7 @@ def create_case(db: Session, owner_id: int, title: str, deadline) -> Case:
      now = utcnow()
      case = Case(
          owner_id=owner_id,

@@ -1,0 +1,24 @@
+diff --git b/app/services.py a/app/services.py
+index 8492117..912017c 100644
+--- b/app/services.py
++++ a/app/services.py
+@@ -13,10 +13,8 @@ from app.errors import (
+     DuplicateEmail,
+     InvalidCredentials,
+     NotFound,
+-    ValidationFailed,
+ )
+ from app.models import (
+-    TERMINAL_STATUSES,
+     Case,
+     CaseDocument,
+     CaseInstitution,
+@@ -152,8 +150,6 @@ def update_case(db: Session, case: Case, changes: dict) -> Case:
+ 
+ def change_status(db: Session, case: Case, new_status: str) -> Case:
+     """Зміна на будь-який інший статус (D-05); повторення поточного — успіх без змін."""
+-    if case.status in TERMINAL_STATUSES and new_status not in TERMINAL_STATUSES:
+-        raise ValidationFailed(details=[{"field": "status", "message": "Справу вже завершено"}])
+     if new_status == case.status:
+         return case
+     case.status = new_status

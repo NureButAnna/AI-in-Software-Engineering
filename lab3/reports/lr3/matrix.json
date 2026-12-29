@@ -1,0 +1,153 @@
+{
+  "r0_commit": "61feef99534c26b15e4d6d0c5919e3a22dd1ab3a",
+  "t1_commit": "0123f322a9106d55188ff1f902efdbaf093838b4",
+  "python": "3.13.18",
+  "platform": "Linux",
+  "r0": {
+    "t0": {
+      "passed": 547,
+      "failed": 0,
+      "failed_tests": [],
+      "lines": [
+        633,
+        637
+      ],
+      "branches": [
+        104,
+        106
+      ]
+    },
+    "t1": {
+      "passed": 555,
+      "failed": 0,
+      "failed_tests": [],
+      "lines": [
+        633,
+        637
+      ],
+      "branches": [
+        104,
+        106
+      ]
+    }
+  },
+  "time": {
+    "t0": {
+      "runs": [
+        39.8,
+        40.1,
+        40.6
+      ],
+      "median": 40.1
+    },
+    "t1": {
+      "runs": [
+        41.3,
+        41.7,
+        41.9
+      ],
+      "median": 41.7
+    }
+  },
+  "m1": {
+    "t0": {
+      "passed": 536,
+      "failed": 11,
+      "failed_tests": [
+        "tests/test_case_updates.py::test_t12_transition_matrix[PREPARING-APPROVED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[PREPARING-REJECTED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[PREPARING-CANCELLED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[SUBMITTED-APPROVED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[SUBMITTED-REJECTED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[SUBMITTED-CANCELLED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[IN_REVIEW-APPROVED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[IN_REVIEW-REJECTED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[IN_REVIEW-CANCELLED]",
+        "tests/test_contract_v04.py::test_reopening_and_editing_terminal_case",
+        "tests/test_demo_flow.py::test_demo_register_create_edit_close_filter_restart"
+      ]
+    },
+    "t1": {
+      "passed": 542,
+      "failed": 13,
+      "failed_tests": [
+        "tests/test_case_updates.py::test_t12_transition_matrix[PREPARING-APPROVED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[PREPARING-REJECTED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[PREPARING-CANCELLED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[SUBMITTED-APPROVED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[SUBMITTED-REJECTED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[SUBMITTED-CANCELLED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[IN_REVIEW-APPROVED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[IN_REVIEW-REJECTED]",
+        "tests/test_case_updates.py::test_t12_transition_matrix[IN_REVIEW-CANCELLED]",
+        "tests/test_contract_v04.py::test_reopening_and_editing_terminal_case",
+        "tests/test_demo_flow.py::test_demo_register_create_edit_close_filter_restart",
+        "tests/test_lr3_ai.py::test_t29_repeat_status_keeps_stored_status_and_updated_at",
+        "tests/test_lr3_contract.py::test_t23_approved_case_can_reopen"
+      ]
+    },
+    "fixed_target": {
+      "passed": 2,
+      "failed": 0,
+      "failed_tests": []
+    },
+    "fixed_t1": {
+      "passed": 555,
+      "failed": 0,
+      "failed_tests": []
+    },
+    "fixed_t1_repeat": {
+      "passed": 555,
+      "failed": 0,
+      "failed_tests": []
+    }
+  },
+  "m2": {
+    "t0": {
+      "passed": 545,
+      "failed": 2,
+      "failed_tests": [
+        "tests/test_case_updates.py::test_t10_invalid_patch_is_422_and_changes_nothing[payload13]",
+        "tests/test_case_updates.py::test_t11_valid_title_with_invalid_deadline_changes_nothing"
+      ]
+    },
+    "t1": {
+      "passed": 552,
+      "failed": 3,
+      "failed_tests": [
+        "tests/test_case_updates.py::test_t10_invalid_patch_is_422_and_changes_nothing[payload13]",
+        "tests/test_case_updates.py::test_t11_valid_title_with_invalid_deadline_changes_nothing",
+        "tests/test_lr3_contract.py::test_t24_rejected_patch_preserves_both_fields_in_get"
+      ]
+    }
+  },
+  "m3": {
+    "t0": {
+      "passed": 547,
+      "failed": 0,
+      "failed_tests": []
+    },
+    "t1": {
+      "passed": 554,
+      "failed": 1,
+      "failed_tests": [
+        "tests/test_lr3_contract.py::test_t26_created_title_round_trips_exactly[apostrophe]"
+      ]
+    },
+    "fixed_target": {
+      "passed": 2,
+      "failed": 0,
+      "failed_tests": []
+    },
+    "fixed_t1": {
+      "passed": 555,
+      "failed": 0,
+      "failed_tests": []
+    },
+    "fixed_t1_repeat": {
+      "passed": 555,
+      "failed": 0,
+      "failed_tests": []
+    }
+  }
+}
