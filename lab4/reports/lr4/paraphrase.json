@@ -1,0 +1,77 @@
+{
+  "rules_version": "rules-v2",
+  "paraphrase-dev": {
+    "metrics": {
+      "n": 20,
+      "category_correct": 20,
+      "priority_correct": 20,
+      "both_correct": 20,
+      "hit2_correct": 18,
+      "category_accuracy": 1.0,
+      "priority_accuracy": 1.0,
+      "both_accuracy": 1.0,
+      "hit_at_2": 0.9,
+      "schema_valid_rate": "N/A",
+      "fallback_rate": 1.0,
+      "provider_calls": 0,
+      "latency_median_ms": 0.03585,
+      "latency_max_ms": 0.0874
+    },
+    "errors": []
+  },
+  "paraphrase-control": {
+    "metrics": {
+      "n": 20,
+      "category_correct": 19,
+      "priority_correct": 16,
+      "both_correct": 15,
+      "hit2_correct": 19,
+      "category_accuracy": 0.95,
+      "priority_accuracy": 0.8,
+      "both_accuracy": 0.75,
+      "hit_at_2": 0.95,
+      "schema_valid_rate": "N/A",
+      "fallback_rate": 1.0,
+      "provider_calls": 0,
+      "latency_median_ms": 0.0387,
+      "latency_max_ms": 0.0913
+    },
+    "errors": [
+      {
+        "id": "PC-03",
+        "expected_category": "frontend",
+        "expected_priority": "low",
+        "category": "frontend",
+        "priority": "medium"
+      },
+      {
+        "id": "PC-05",
+        "expected_category": "frontend",
+        "expected_priority": "low",
+        "category": "other",
+        "priority": "low"
+      },
+      {
+        "id": "PC-11",
+        "expected_category": "account",
+        "expected_priority": "high",
+        "category": "account",
+        "priority": "medium"
+      },
+      {
+        "id": "PC-13",
+        "expected_category": "account",
+        "expected_priority": "high",
+        "category": "account",
+        "priority": "medium"
+      },
+      {
+        "id": "PC-20",
+        "expected_category": "other",
+        "expected_priority": "low",
+        "category": "other",
+        "priority": "medium"
+      }
+    ]
+  }
+}

@@ -11,6 +11,6 @@
   "schema_valid_rate": "N/A",
   "fallback_rate": 1.0,
   "provider_calls": 0,
-  "latency_median_ms": 0.0134,
-  "latency_max_ms": 0.0996
+  "latency_median_ms": 0.02465,
+  "latency_max_ms": 0.0423
 }

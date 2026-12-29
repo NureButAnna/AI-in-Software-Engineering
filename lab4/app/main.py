@@ -10,9 +10,9 @@ from fastapi import FastAPI
 from sqlalchemy.orm import sessionmaker
 
 from app.database import create_db_engine, init_db, resolve_db_path
+from app.providers import MockLLM
 from app.routes import install_error_handlers, router
 from app.triage_routes import router as triage_router
-from app.providers import MockLLM
 
 
 def create_app(db_path: str | Path | None = None, secret_key: str | None = None, *, provider_mode=None, algorithm=None, provider_factory=None, trace_sink=None) -> FastAPI:

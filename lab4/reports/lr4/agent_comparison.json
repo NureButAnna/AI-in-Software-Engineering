@@ -18,7 +18,7 @@
     "retrieved_card_ids": [
       "C-FRONTEND"
     ],
-    "latency_ms": 0.1333,
+    "latency_ms": 0.1541,
     "provider_calls": 1,
     "raw_valid": true,
     "valid_responses": 1,
@@ -37,8 +37,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:07Z",
-        "updated_at": "2026-12-15T18:15:08Z",
+        "created_at": "2026-12-29T10:16:17Z",
+        "updated_at": "2026-12-29T10:16:17Z",
         "tasks": [
           {
             "id": 1,
@@ -60,8 +60,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:07Z",
-        "updated_at": "2026-12-15T18:15:08Z",
+        "created_at": "2026-12-29T10:16:17Z",
+        "updated_at": "2026-12-29T10:16:17Z",
         "tasks": [
           {
             "id": 1,
@@ -98,7 +98,7 @@
     "error_code": null,
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.1978,
+    "latency_ms": 0.082,
     "provider_calls": 1,
     "raw_valid": true,
     "valid_responses": 1,
@@ -117,8 +117,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:08Z",
-        "updated_at": "2026-12-15T18:15:08Z",
+        "created_at": "2026-12-29T10:16:17Z",
+        "updated_at": "2026-12-29T10:16:17Z",
         "tasks": [
           {
             "id": 1,
@@ -140,8 +140,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:08Z",
-        "updated_at": "2026-12-15T18:15:08Z",
+        "created_at": "2026-12-29T10:16:17Z",
+        "updated_at": "2026-12-29T10:16:17Z",
         "tasks": [
           {
             "id": 1,
@@ -180,7 +180,7 @@
     "retrieved_card_ids": [
       "C-ACCOUNT"
     ],
-    "latency_ms": 0.16,
+    "latency_ms": 0.1536,
     "provider_calls": 1,
     "raw_valid": true,
     "valid_responses": 1,
@@ -199,8 +199,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:08Z",
-        "updated_at": "2026-12-15T18:15:08Z",
+        "created_at": "2026-12-29T10:16:17Z",
+        "updated_at": "2026-12-29T10:16:17Z",
         "tasks": [
           {
             "id": 1,
@@ -222,8 +222,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:08Z",
-        "updated_at": "2026-12-15T18:15:08Z",
+        "created_at": "2026-12-29T10:16:17Z",
+        "updated_at": "2026-12-29T10:16:17Z",
         "tasks": [
           {
             "id": 1,
@@ -262,7 +262,7 @@
     "retrieved_card_ids": [
       "C-ACCOUNT"
     ],
-    "latency_ms": 0.0997,
+    "latency_ms": 0.0953,
     "provider_calls": 2,
     "raw_valid": true,
     "valid_responses": 2,
@@ -283,8 +283,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:09Z",
-        "updated_at": "2026-12-15T18:15:09Z",
+        "created_at": "2026-12-29T10:16:18Z",
+        "updated_at": "2026-12-29T10:16:18Z",
         "tasks": [
           {
             "id": 1,
@@ -306,8 +306,8 @@
         "title": "Навчальна заявка",
         "status": "IN_REVIEW",
         "deadline": null,
-        "created_at": "2026-12-15T18:15:09Z",
-        "updated_at": "2026-12-15T18:15:09Z",
+        "created_at": "2026-12-29T10:16:18Z",
+        "updated_at": "2026-12-29T10:16:18Z",
         "tasks": [
           {
             "id": 1,
