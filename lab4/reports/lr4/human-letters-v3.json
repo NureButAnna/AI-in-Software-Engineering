@@ -1,0 +1,133 @@
+{
+  "metrics": {
+    "rules_version": "letters-rules-v3",
+    "n": 5,
+    "correct": {
+      "category": 5,
+      "priority": 4,
+      "deadline": 1,
+      "dates": 1,
+      "documents": 2,
+      "category_and_priority": 4,
+      "all_fields": 0,
+      "hit_at_2": 5
+    },
+    "accuracy": {
+      "category": 1.0,
+      "priority": 0.8,
+      "deadline": 0.2,
+      "dates": 0.2,
+      "documents": 0.4,
+      "category_and_priority": 0.8,
+      "all_fields": 0.0,
+      "hit_at_2": 1.0
+    },
+    "schema_valid_rate": "N/A",
+    "fallback_rate": 1.0,
+    "provider_calls": 0,
+    "latency_median_ms": 0.1454,
+    "latency_max_ms": 3.5908
+  },
+  "errors": [
+    {
+      "id": "HL-01",
+      "field": "deadline",
+      "expected": "2027-01-20",
+      "actual": null
+    },
+    {
+      "id": "HL-01",
+      "field": "dates",
+      "expected": [
+        {
+          "date": "2027-01-20",
+          "kind": "deadline"
+        }
+      ],
+      "actual": []
+    },
+    {
+      "id": "HL-01",
+      "field": "documents",
+      "expected": [],
+      "actual": [
+        "анкета"
+      ]
+    },
+    {
+      "id": "HL-02",
+      "field": "priority",
+      "expected": "high",
+      "actual": "medium"
+    },
+    {
+      "id": "HL-02",
+      "field": "deadline",
+      "expected": "2027-01-10",
+      "actual": null
+    },
+    {
+      "id": "HL-02",
+      "field": "dates",
+      "expected": [
+        {
+          "date": "2027-01-10",
+          "kind": "deadline"
+        }
+      ],
+      "actual": []
+    },
+    {
+      "id": "HL-03",
+      "field": "deadline",
+      "expected": "2027-01-20",
+      "actual": null
+    },
+    {
+      "id": "HL-03",
+      "field": "dates",
+      "expected": [
+        {
+          "date": "2027-01-20",
+          "kind": "deadline"
+        }
+      ],
+      "actual": []
+    },
+    {
+      "id": "HL-04",
+      "field": "deadline",
+      "expected": "2027-01-27",
+      "actual": null
+    },
+    {
+      "id": "HL-04",
+      "field": "dates",
+      "expected": [
+        {
+          "date": "2027-01-27",
+          "kind": "deadline"
+        }
+      ],
+      "actual": []
+    },
+    {
+      "id": "HL-04",
+      "field": "documents",
+      "expected": [
+        "медична довідка"
+      ],
+      "actual": []
+    },
+    {
+      "id": "HL-05",
+      "field": "documents",
+      "expected": [
+        "сертифікат тесту Cambridge TOEFL IELTS"
+      ],
+      "actual": [
+        "сертифікат"
+      ]
+    }
+  ]
+}
