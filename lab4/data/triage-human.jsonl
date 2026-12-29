@@ -1,0 +1,5 @@
+{"id": "HB-01", "title": "Навчальна заявка", "description": "Статус заявки не змінюється, після вибору іншого значення у dropbox.", "expected_category": "backend", "expected_priority": "high", "author": "Бут А.Ю.", "date": "2026-12-29"}
+{"id": "HB-02", "title": "Навчальна заявка", "description": "Дані заявки відображаються частково на сторінці", "expected_category": "frontend", "expected_priority": "high", "author": "Бут А.Ю.", "date": "2026-12-29"}
+{"id": "HB-03", "title": "Навчальна заявка", "description": "Під час натискання на галочку в чеклисті, завдання не закреслюється.", "expected_category": "frontend", "expected_priority": "medium", "author": "Бут А.Ю.", "date": "2026-12-29"}
+{"id": "HB-04", "title": "Навчальна заявка", "description": "Коли додається новий документ кнопка не реагує на натискання з першого кліку", "expected_category": "frontend", "expected_priority": "medium", "author": "Бут А.Ю.", "date": "2026-12-29"}
+{"id": "HB-05", "title": "Навчальна заявка", "description": "Колір кнопок не відповідає макету", "expected_category": "frontend", "expected_priority": "low", "author": "Бут А.Ю.", "date": "2026-12-29"}
