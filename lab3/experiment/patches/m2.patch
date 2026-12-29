@@ -1,0 +1,14 @@
+diff --git a/app/routes.py b/app/routes.py
+index e39fc17..4187c85 100644
+--- a/app/routes.py
++++ b/app/routes.py
+@@ -254,6 +254,9 @@ def patch_case(
+     db: Session = Depends(get_db),
+ ):
+     # Порядок перевірок: токен → існування й власник → коректність query та даних.
++    if isinstance(payload, dict) and "title" in payload:
++        title = schemas.validate(schemas.CasePatch, {"title": payload["title"]})
++        case = services.update_case(db, case, title.model_dump(exclude_unset=True))
+     data = schemas.validate(schemas.CasePatch, payload)
+     case = services.update_case(db, case, data.model_dump(exclude_unset=True))
+     return schemas.CaseResponse.from_case(case)

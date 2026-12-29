@@ -107,3 +107,16 @@ def test_due_does_not_mutate_input():
     before = deepcopy(case)
     matches_due(case, "upcoming", TODAY)
     assert case == before
+
+
+@pytest.mark.parametrize(
+    ("deadline", "today", "expected"),
+    [
+        (date.max, date(9999, 12, 20), True),
+        (date.max, date(9999, 12, 17), True),   # рівно 14 днів
+        (date.max, date(9999, 12, 16), False),  # 15 днів
+        (date.min, date.max, False),
+    ],
+)
+def test_due_upcoming_near_calendar_limits(deadline, today, expected):
+    assert matches_due(make_case("PREPARING", deadline), "upcoming", today) is expected

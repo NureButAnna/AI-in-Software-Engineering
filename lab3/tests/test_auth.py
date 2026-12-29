@@ -234,3 +234,63 @@ def test_token_roundtrip_and_expiry():
 
 def test_router_prefix_is_api_v1():
     assert router.prefix == "/api/v1"
+
+
+@pytest.mark.parametrize("length,expected", [(7, 422), (8, 201), (128, 201), (129, 422)])
+def test_review_password_length_after_trim_on_registration(client, app, length, expected):
+    password = " " + "a" * length + " "
+    response = client.post(REGISTER, json={"email": VALID["email"], "password": password})
+    assert response.status_code == expected
+    assert count_users(app) == (1 if expected == 201 else 0)
+
+
+@pytest.mark.parametrize("length", [8, 128])
+def test_review_registration_and_login_trim_password_consistently(client, length):
+    password = "a" * (length - 2) + " b"
+    assert client.post(REGISTER, json={**VALID, "password": f"  {password} "}).status_code == 201
+    for attempt in (password, f"  {password}  "):
+        assert client.post(LOGIN, json={**VALID, "password": attempt}).status_code == 200
+    assert client.post(LOGIN, json={**VALID, "password": password.replace(" ", "x")}).status_code == 401
+
+
+def test_review_login_rejects_password_over_maximum_after_trim(client):
+    response = client.post(LOGIN, json={**VALID, "password": " " + "a" * 129 + " "})
+    assert_error(response, 422, "VALIDATION_ERROR")
+
+
+
+def test_t04_short_password_at_login_gives_same_general_401(client):
+    short = client.post(LOGIN, json={"email": "nobody@example.com", "password": "short"})
+    wrong = client.post(LOGIN, json={"email": "nobody@example.com", "password": "wrongPass99"})
+    assert_error(short, 401, "INVALID_CREDENTIALS")
+    assert short.json() == wrong.json()
+
+
+# --- Межові значення -----------------------------------------------------------
+
+
+@pytest.mark.parametrize("token", ["1.9999999999.é", "é.é.é", "1.9999999999.ÿÿ"])
+def test_t05_non_ascii_token_is_401(client, token):
+    headers = {"Authorization": f"Bearer {token}".encode("latin-1")}
+    assert_error(client.get("/api/v1/cases", headers=headers), 401, "AUTH_REQUIRED")
+
+
+@pytest.mark.parametrize(("length", "status"), [(128, 401), (129, 422)])
+def test_t04_login_password_maximum_length(client, length, status):
+    response = client.post(LOGIN, json={"email": "user@example.com", "password": "a" * length})
+    code = "INVALID_CREDENTIALS" if status == 401 else "VALIDATION_ERROR"
+    assert_error(response, status, code)
+
+
+@pytest.mark.parametrize("url", [REGISTER, LOGIN])
+@pytest.mark.parametrize(
+    ("raw", "field"),
+    [
+        (r'{"email": "a@example.com", "password": "\ud800aaaaaaaa"}', "password"),
+        (r'{"email": "\ud800@example.com", "password": "examplePass8"}', "email"),
+    ],
+)
+def test_t02_lone_surrogate_is_422(client, url, raw, field):
+    response = client.post(url, content=raw, headers={"Content-Type": "application/json"})
+    error = assert_error(response, 422, "VALIDATION_ERROR")
+    assert [d["field"] for d in error["details"]] == [field]

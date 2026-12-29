@@ -1,32 +1,41 @@
-...............................................................F........ [ 15%]
-........................................................................ [ 30%]
-........................................................................ [ 45%]
-....................................F................................... [ 61%]
-........................................................................ [ 76%]
-........................................................................ [ 91%]
-......................................                                   [100%]
+........................................................................ [ 12%]
+......F.F............................................................... [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+.............................................F.......................... [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+...................................................                      [100%]
 =================================== FAILURES ===================================
+_________ test_t10_invalid_patch_is_422_and_changes_nothing[payload13] _________
+tests/test_case_updates.py:115: in test_t10_invalid_patch_is_422_and_changes_nothing
+    assert snapshot(db, case_id) == before
+E   AssertionError: assert ('Нова', date...8, 16, 43405)) == ('Справа', da...8, 16, 34663))
+E     
+E     At index 0 diff: 'Нова' != 'Справа'
+E     Use -v to get more diff
 __________ test_t11_valid_title_with_invalid_deadline_changes_nothing __________
 tests/test_case_updates.py:140: in test_t11_valid_title_with_invalid_deadline_changes_nothing
     assert snapshot(db, case_id) == before
-E   AssertionError: assert ('Нова', date..., 59, 525935)) == ('Стара', dat..., 59, 511626))
+E   AssertionError: assert ('Нова', date..., 16, 423680)) == ('Стара', dat..., 16, 415365))
 E     
 E     At index 0 diff: 'Нова' != 'Стара'
 E     Use -v to get more diff
 _____________ test_t24_rejected_patch_preserves_both_fields_in_get _____________
-tests/test_lr3_contract.py:49: in test_t24_rejected_patch_preserves_both_fields_in_get
+tests/test_lr3_contract.py:47: in test_t24_rejected_patch_preserves_both_fields_in_get
     assert tuple(after[key] for key in fields) == tuple(before[key] for key in fields)
-E   AssertionError: assert ('Нова', '202...28T07:50:42Z') == ('Стара', '20...28T07:50:42Z')
+E   AssertionError: assert ('Нова', '202...29T12:08:50Z') == ('Стара', '20...29T12:08:50Z')
 E     
 E     At index 0 diff: 'Нова' != 'Стара'
 E     Use -v to get more diff
 =============================== warnings summary ===============================
-../../papertrail-lr3-venv/lib/python3.14/site-packages/fastapi/testclient.py:1
-  /tmp/opencode/papertrail-lr3-venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+../../..<python>/lib/python3.13/site-packages/fastapi/testclient.py:1
+  <python>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ============================
+FAILED tests/test_case_updates.py::test_t10_invalid_patch_is_422_and_changes_nothing[payload13]
 FAILED tests/test_case_updates.py::test_t11_valid_title_with_invalid_deadline_changes_nothing
 FAILED tests/test_lr3_contract.py::test_t24_rejected_patch_preserves_both_fields_in_get
-2 failed, 468 passed, 1 warning in 53.08s
+3 failed, 552 passed, 1 warning in 41.56s

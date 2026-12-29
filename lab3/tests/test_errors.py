@@ -89,3 +89,58 @@ def test_create_app_without_path_uses_environment_database(tmp_path, monkeypatch
     app = create_app(secret_key="s")
     app.state.engine.dispose()
     assert target.exists()
+
+
+@pytest.mark.parametrize("method", ["get", "delete"])
+def test_review_case_no_query_routes_reject_unknown_parameter(client, auth, method):
+    case_id = client.post("/api/v1/cases", json={"title": "Справа"}, headers=auth).json()["id"]
+    url = f"/api/v1/cases/{case_id}"
+    response = getattr(client, method)(f"{url}?unexpected=1", headers=auth)
+    assert_shape(response, 422, "VALIDATION_ERROR")
+    assert client.get(url, headers=auth).status_code == 200
+
+
+def test_review_create_unknown_query_creates_nothing(client, auth):
+    response = client.post("/api/v1/cases?unexpected=1", json={"title": "Справа"}, headers=auth)
+    assert_shape(response, 422, "VALIDATION_ERROR")
+    assert client.get("/api/v1/cases", headers=auth).json() == []
+
+
+def test_review_auth_unknown_query_rejected(client):
+    credentials = {"email": "query@example.com", "password": "examplePass8"}
+    assert_shape(client.post("/api/v1/auth/register?unexpected=1", json=credentials), 422, "VALIDATION_ERROR")
+    assert client.post("/api/v1/auth/register", json=credentials).status_code == 201
+    assert_shape(client.post("/api/v1/auth/login?unexpected=1", json=credentials), 422, "VALIDATION_ERROR")
+
+
+def test_t22_openapi_describes_query_parameters(client):
+    paths = client.get("/openapi.json").json()["paths"]
+    cases = {p["name"]: p for p in paths["/api/v1/cases"]["get"]["parameters"]}
+    assert set(cases) == {"status", "due", "today"}
+    assert not any(p["required"] for p in cases.values())
+    assert cases["due"]["schema"]["enum"] == ["overdue", "upcoming"]
+    assert len(cases["status"]["schema"]["enum"]) == 6
+    [today] = paths["/api/v1/dashboard"]["get"]["parameters"]
+    assert today["name"] == "today" and today["required"] is True
+
+
+@pytest.mark.parametrize(
+    ("method", "path", "codes"),
+    [
+        ("post", "/auth/register", {"201", "409", "422"}),
+        ("post", "/auth/login", {"200", "401", "422"}),
+        ("post", "/cases", {"201", "401", "422"}),
+        ("get", "/cases", {"200", "401", "422"}),
+        ("get", "/cases/{case_id}", {"200", "401", "404", "422"}),
+        ("patch", "/cases/{case_id}", {"200", "401", "404", "422"}),
+        ("patch", "/cases/{case_id}/status", {"200", "401", "404", "422"}),
+        ("delete", "/cases/{case_id}", {"204", "401", "404", "422"}),
+        ("get", "/dashboard", {"200", "401", "422"}),
+    ],
+)
+def test_t22_openapi_describes_contract_responses(client, method, path, codes):
+    responses = client.get("/openapi.json").json()["paths"][f"/api/v1{path}"][method]["responses"]
+    assert set(responses) == codes
+    for code in codes - {"200", "201", "204"}:
+        schema = responses[code]["content"]["application/json"]["schema"]
+        assert schema == {"$ref": "#/components/schemas/ErrorResponse"}

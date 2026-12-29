@@ -5,7 +5,7 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 
 from app.models import TERMINAL_STATUSES
 
@@ -32,4 +32,4 @@ def matches_due(case, value: str | None, today: date | None) -> bool:
         return False
     if value == "overdue":
         return case.deadline < today
-    return today <= case.deadline <= today + timedelta(days=UPCOMING_DAYS)
+    return 0 <= (case.deadline - today).days <= UPCOMING_DAYS
