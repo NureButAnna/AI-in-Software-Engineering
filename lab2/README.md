@@ -81,6 +81,6 @@ lab2/docs/       lab-02.md (звіт), experiment-lr2.csv, ai-log.md, traceabili
 
 20 нових регресій: до виправлення 14 failed / 6 passed; після 20 passed.
 Повний прогін після них: 490 passed; після рев’ю картки 1 (AC-02.4): 491 passed;
-поточний набір: 547 passed, 1 warning. Ruff: All checks passed. Останні виправлення — у [lab-02.txt](docs/lab-02.txt), розділ 5.2.
+поточний набір: 547 passed, 1 warning. Ruff: All checks passed. Останні виправлення — у [lab-02.txt](docs/lab-02.txt), розділ 4.
 Подробиці виправлень — у [review-corrections.md](docs/review-corrections.md), перевірка
 вибору Skill — у [skill-step0.md](docs/skill-step0.md), рев’ю — у [human-review.md](docs/human-review.md).
