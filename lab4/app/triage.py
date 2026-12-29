@@ -65,7 +65,7 @@ CARDS = json.loads(
 )
 CARD_TEXTS = {c["id"]: c["text"] for c in CARDS}
 PROMPT_VERSION = "letters-v1"
-RULES_VERSION = "letters-rules-v1"
+RULES_VERSION = "letters-rules-v2"
 PRIORITY_RULES = (
     f"high: дедлайн або призначена дата вже минули чи настають протягом {UPCOMING_DAYS} днів від today включно. "
     "medium: потрібна дія, але до дати більше часу або дату не вказано. "
@@ -98,11 +98,8 @@ class RuleBasedClassifier:
         documents = letters.extract_documents(content)
         deadlines = [d for d, kind in found if kind == "deadline"]
         planned = deadlines + [d for d, kind in found if kind == "event"]
-        closed = letters.is_closed(content)
-        action = letters.needs_action(content) or bool(planned)
-        if not text.strip():
-            priority = "medium"
-        elif closed or not action:
+        # Якщо невідомо, чи потрібна дія, це medium, а не low: пропустити строк гірше, ніж перечитати лист.
+        if letters.is_informational(content) and not deadlines:
             priority = "low"
         elif planned and (min(planned) - today).days <= UPCOMING_DAYS:
             priority = "high"
@@ -124,12 +121,12 @@ def _day(value):
 
 
 def _summary(text, documents, found, deadline, priority):
-    """Коротко: що потрібно й до якої дати. Без дій — перше речення листа."""
+    """Коротко: що потрібно й до якої дати. Для інформаційного листа — його початок."""
     clean = letters.normalize(text)
     if not clean:
         return "Текст листа відсутній; потрібне уточнення."
     if priority == "low":
-        return _cut("Дій не потрібно. " + clean)
+        return _cut(clean)
     events = [d for d, kind in found if kind == "event"]
     if deadline:
         when = f"Дедлайн: {_day(deadline)}."
@@ -245,7 +242,7 @@ def run_triage(case_id, title, text, today, provider_mode="disabled", algorithm=
         suggestion = RuleBasedClassifier().classify(title, text, today)
     result = {
         "case_id": case_id,
-        "suggestion": suggestion.model_dump(mode="json"),
+        "suggestion": suggestion.model_dump(),
         "source": "rule_based" if error else provider_mode,
         "fallback_used": error is not None,
         "error_code": error,

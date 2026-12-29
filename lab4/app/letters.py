@@ -3,6 +3,8 @@
 import re
 from datetime import date
 
+from app.sorting import uk_key
+
 MONTHS = (
     "січня",
     "лютого",
@@ -24,7 +26,7 @@ _DATE = re.compile(
 )
 # Слова безпосередньо перед датою або в тому самому реченні визначають її роль.
 _VALIDITY = re.compile(r"(?:дійсн|чинн)\w*[^.;]*$")
-_DEADLINE_BEFORE = re.compile(r"(?:\bдо|не пізніше|\bстрок\w*|\bтермін\w*|останній день)[^.;,:]{0,60}$")
+_DEADLINE_BEFORE = re.compile(r"(?:не пізніше|\bстрок\w*|\bтермін\w*|останній день)[^.;,:]{0,60}$")
 _NEAR_UNTIL = re.compile(r"(?:\bдо|не пізніше(?: ніж)?)\s*$")
 _EVENT = re.compile(r"признач|запрош|запис\w* на|відбудеться|чекаємо вас|співбесід|візит|прийом")
 
@@ -72,6 +74,7 @@ _NO_ACTION = re.compile(
     r"(?:дій|нічого)[^.;]{0,20}не (?:потрібно|треба)|не (?:потрібно|треба)[^.;]{0,20}(?:робити|надсилати|подавати)"
     r"|нічого не змін|завершено|\bзакрито\b|\bвидано\b"
 )
+_INFORMS = re.compile(r"\bдякуємо\b|\bотримал[иа]\b|\bотриман(?:о|ня)\b|\bзбережемо\b|\bповідомляємо, що\b")
 _ACTION = re.compile(
     r"\bпода(?:ти|йте|єте)|\bнад(?:ати|айте|іслати|ішліть)|\bпринес|\bдонес|\bзаповн|\b[оc]плат|\bсплат"
     r"|\bпідпис|\bпідтверд(?:іть|ити)|\bпросим|\bпросить|\bпотріб|\bнеобхідн|\bтреба\b|\bповідомте|\bоновити"
@@ -136,7 +139,7 @@ def extract_documents(text):
         if count:
             found.add(name)
     found.update("довідка про " + m[1] for m in _CERTIFICATE.finditer(low))
-    return sorted(found)
+    return sorted(found, key=uk_key)
 
 
 def detect_category(text):
@@ -149,10 +152,7 @@ def detect_category(text):
     return best if scores[best] else "other"
 
 
-def needs_action(text):
+def is_informational(text):
+    """Лист прямо каже, що дій не потрібно, або лише повідомляє про вже зроблене."""
     low = normalize(text).lower()
-    return bool(_ACTION.search(low)) and not _NO_ACTION.search(low)
-
-
-def is_closed(text):
-    return bool(_NO_ACTION.search(normalize(text).lower()))
+    return bool(_NO_ACTION.search(low)) or bool(_INFORMS.search(low)) and not _ACTION.search(low)

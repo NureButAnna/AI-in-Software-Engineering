@@ -146,11 +146,9 @@ class CaseInstitution(Base):
     )
 
 
-class CaseTriageContext(Base):
-    """Окремі поля ЛР4, без зміни контракту справи ЛР3 та міграції її таблиці."""
+class CaseLetter(Base):
+    """Текст листа до справи для FR-13. Окрема таблиця, щоб не змінювати контракт справи."""
 
-    __tablename__ = "case_triage_contexts"
-    __table_args__ = (CheckConstraint("priority IN ('low', 'medium', 'high')", name="ck_triage_priority"),)
+    __tablename__ = "case_letters"
     case_id: Mapped[int] = mapped_column(ForeignKey("cases.id", ondelete="CASCADE"), primary_key=True)
-    description: Mapped[str] = mapped_column(Text, nullable=False)
-    priority: Mapped[str] = mapped_column(String, nullable=False, default="medium")
+    text: Mapped[str] = mapped_column(Text, nullable=False)

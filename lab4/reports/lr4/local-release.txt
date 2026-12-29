@@ -1,3 +1,0 @@
-Local release commit: b82d2be7f2d9d43e02309f8ba5b0d6d5d329d6f8
-Tag: lab04-triage (local only)
-GitHub history was not included in source ZIP.

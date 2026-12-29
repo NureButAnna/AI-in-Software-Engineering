@@ -1,103 +1,168 @@
 [
   {
     "id": "D01",
-    "run_id": "dev-v1",
+    "run_id": "dev",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "frontend",
-    "expected_priority": "low",
-    "category": "frontend",
-    "priority": "low",
-    "summary": "Після кліку на кнопку Help іконка зміщується на один піксель; усі дії працюють.",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v2",
+    "expected_category": "university",
+    "expected_priority": "high",
+    "expected_deadline": "2027-03-12",
+    "expected_dates": [
+      {
+        "date": "2027-03-12",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "атестат",
+      "довідка 086/о"
+    ],
+    "category": "university",
+    "priority": "high",
+    "summary": "Документи: атестат, довідка 086/о. Дедлайн: 12.03.2027.",
+    "documents": [
+      "атестат",
+      "довідка 086/о"
+    ],
+    "dates": [
+      {
+        "date": "2027-03-12",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-03-12",
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.1006,
+    "latency_ms": 2.7125,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-FRONTEND"
+      "C-UNIVERSITY"
     ]
   },
   {
     "id": "D02",
-    "run_id": "dev-v1",
+    "run_id": "dev",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "backend",
-    "expected_priority": "high",
-    "category": "backend",
-    "priority": "high",
-    "summary": "SQL-помилка зупинила збереження заявок для всіх користувачів; обхідного шляху немає.",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v2",
+    "expected_category": "visa",
+    "expected_priority": "medium",
+    "expected_deadline": "2027-04-20",
+    "expected_dates": [
+      {
+        "date": "2027-04-20",
+        "kind": "deadline"
+      }
+    ],
+    "expected_documents": [
+      "виписка з банку",
+      "страховий поліс"
+    ],
+    "category": "visa",
+    "priority": "medium",
+    "summary": "Документи: виписка з банку, страховий поліс. Дедлайн: 20.04.2027.",
+    "documents": [
+      "виписка з банку",
+      "страховий поліс"
+    ],
+    "dates": [
+      {
+        "date": "2027-04-20",
+        "kind": "deadline"
+      }
+    ],
+    "deadline": "2027-04-20",
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0344,
+    "latency_ms": 0.1998,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-BACKEND"
+      "C-VISA",
+      "C-OTHER"
     ]
   },
   {
     "id": "D03",
-    "run_id": "dev-v1",
+    "run_id": "dev",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
-    "expected_category": "account",
-    "expected_priority": "medium",
-    "category": "account",
-    "priority": "medium",
-    "summary": "Один користувач не може ввійти зі старим паролем; скидання пароля відновлює доступ.",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v2",
+    "expected_category": "employment",
+    "expected_priority": "low",
+    "expected_deadline": null,
+    "expected_dates": [],
+    "expected_documents": [
+      "резюме"
+    ],
+    "category": "employment",
+    "priority": "low",
+    "summary": "Дякуємо за співбесіду. Ваше резюме додано до бази кандидатів, додаткових дій не потрібно.",
+    "documents": [
+      "резюме"
+    ],
+    "dates": [],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0397,
+    "latency_ms": 0.0837,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,
     "actions": [],
     "raw_outputs": [],
     "selected_card_ids": [
-      "C-ACCOUNT"
+      "C-EMPLOYMENT"
     ]
   },
   {
     "id": "D04",
-    "run_id": "dev-v1",
+    "run_id": "dev",
     "algorithm": "basic",
     "provider": "disabled",
     "model": "N/A",
-    "prompt_version": "v1",
+    "prompt_version": "letters-v1",
+    "rules_version": "letters-rules-v2",
     "expected_category": "other",
-    "expected_priority": "low",
+    "expected_priority": "medium",
+    "expected_deadline": null,
+    "expected_dates": [],
+    "expected_documents": [],
     "category": "other",
-    "priority": "low",
-    "summary": "Просимо додати коротку інструкцію для новачків; поточних збоїв немає.",
+    "priority": "medium",
+    "summary": "Комунальна установа просить оновити контактні дані. Строк у листі не вказано.",
+    "documents": [],
+    "dates": [],
+    "deadline": null,
     "source": "rule_based",
     "fallback_used": true,
     "error_code": "disabled",
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.0305,
+    "latency_ms": 0.0666,
     "provider_calls": 0,
     "raw_valid": "N/A",
     "valid_responses": 0,

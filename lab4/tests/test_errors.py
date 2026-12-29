@@ -66,8 +66,8 @@ def test_t22_openapi_documentation_is_available(client):
     assert {
         "/api/v1/auth/register", "/api/v1/auth/login", "/api/v1/cases", "/api/v1/cases/{case_id}",
         "/api/v1/cases/{case_id}/status", "/api/v1/dashboard", "/health",
-        # ЛР4: нові шляхи FR-14; попередні шляхи залишаються обов’язковими.
-        "/api/v1/cases/{case_id}/triage", "/api/v1/cases/{case_id}/triage-context",
+        # ЛР4: нові шляхи FR-13; попередні шляхи залишаються обов’язковими.
+        "/api/v1/cases/{case_id}/triage", "/api/v1/cases/{case_id}/letter",
     } == paths
     assert client.get("/docs").status_code == 200
 
