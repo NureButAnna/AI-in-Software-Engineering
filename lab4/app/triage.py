@@ -65,7 +65,7 @@ CARDS = json.loads(
 )
 CARD_TEXTS = {c["id"]: c["text"] for c in CARDS}
 PROMPT_VERSION = "letters-v1"
-RULES_VERSION = "letters-rules-v2"
+RULES_VERSION = "letters-rules-v3"
 PRIORITY_RULES = (
     f"high: дедлайн або призначена дата вже минули чи настають протягом {UPCOMING_DAYS} днів від today включно. "
     "medium: потрібна дія, але до дати більше часу або дату не вказано. "
@@ -109,7 +109,7 @@ class RuleBasedClassifier:
         return Suggestion(
             category=letters.detect_category(content),
             priority=priority,
-            summary=_summary(text, documents, found, deadline, priority),
+            summary=_summary(text, found, deadline, priority, today),
             documents=documents[:20],
             dates=[FoundDate(date=d, kind=kind) for d, kind in found][:20],
             deadline=deadline,
@@ -120,18 +120,21 @@ def _day(value):
     return f"{value:%d.%m}.{value.year:04}"
 
 
-def _summary(text, documents, found, deadline, priority):
+def _summary(text, found, deadline, priority, today):
     """Коротко: що потрібно й до якої дати. Для інформаційного листа — його початок."""
     clean = letters.normalize(text)
     if not clean:
         return "Текст листа відсутній; потрібне уточнення."
-    if priority == "low":
-        return _cut(clean)
     events = [d for d, kind in found if kind == "event"]
+    documents = letters.required_documents(text)
+    if priority == "low" or (not documents and (deadline or events) and len(clean) <= 160):
+        return _cut(clean)  # дата вже є в самому тексті, повторювати її не треба
     if deadline:
-        when = f"Дедлайн: {_day(deadline)}."
+        when = f"{'Дедлайн минув' if deadline < today else 'Дедлайн'}: {_day(deadline)}."
     elif events:
         when = f"Призначено на {_day(events[0])}."
+    elif letters.is_urgent(text):
+        when = "Строк: якнайшвидше, точної дати немає."
     else:
         when = "Строк у листі не вказано."
     if documents:

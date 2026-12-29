@@ -58,6 +58,8 @@ _DOCUMENTS = (
 # «довідка про доходи», «довідка про склад сім’ї»: назву беремо з тексту, до двох слів після «про».
 _CERTIFICATE = re.compile(r"\bдовідк\w+ про ([\w’-]+(?: сім’ї| проживання| роботи)?)")
 
+_MISSING = re.compile(r"\bне мо(?:же|жемо|жуть|жна)\b[^.;]*?\bбез ([^.;]+)")
+
 _CATEGORY_SIGNS = {
     "university": r"\bвступ|\bуніверс|\bзарахув|\bприймальн|\bбакалавр|\bмагістр|\bнавчанн|\bстудент|\bдекан|\bфакульт"
     r"|\bгуртожит|\bстипенд|\bабітурієнт",
@@ -140,6 +142,22 @@ def extract_documents(text):
             found.add(name)
     found.update("довідка про " + m[1] for m in _CERTIFICATE.finditer(low))
     return sorted(found, key=uk_key)
+
+
+def required_documents(text):
+    """Назви для підсумку: лише те, що справді треба надати, з уточненням, якщо воно є в листі."""
+    low = normalize(text).lower()
+    names = extract_documents(text)
+    # «Не можемо розглянути анкету без довідки»: бракує довідки, а анкета вже є.
+    missing = [name for m in _MISSING.finditer(low) for name in extract_documents(m[1])]
+    if missing:
+        names = sorted(set(missing), key=uk_key)
+    receipt = re.search(r"\bквитанці\w+ (про \w+)", low)
+    return [f"{name} {receipt[1]}" if name == "квитанція" and receipt else name for name in names]
+
+
+def is_urgent(text):
+    return bool(re.search(r"якнайшвидше|якомога швидше|негайно|невідкладно", normalize(text).lower()))
 
 
 def detect_category(text):

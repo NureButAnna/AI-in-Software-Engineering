@@ -128,15 +128,13 @@ def scenario(row, responses, run_id, algorithm="basic", mode="mock", suffix=""):
 def summary_review(results):
     """Програма перевіряє лише довжину. Мову, суть і факти оцінює людина в docs/summary-review.csv."""
     with HUMAN_REVIEW.open(encoding="utf-8-sig", newline="") as f:
-        human = {row["id"]: row for row in csv.DictReader(f)}
+        human = {(row["id"], row["summary"]): row for row in csv.DictReader(f)}
     rows = []
     for r in results:
         if r["id"] in SUMMARY_IDS:
-            mark = human.get(r["id"], {})
+            mark = human.get((r["id"], r["summary"]), {})
             # Оцінка чинна лише для того тексту, який людина бачила.
-            valid = mark.get("summary") == r["summary"] and all(
-                (mark.get(k) or "").strip() for k in HUMAN_FIELDS
-            )
+            valid = all((mark.get(k) or "").strip() for k in HUMAN_FIELDS)
             rows.append(
                 {
                     "id": r["id"],

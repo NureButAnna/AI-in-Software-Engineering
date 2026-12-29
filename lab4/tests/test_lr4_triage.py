@@ -384,3 +384,22 @@ def test_unknown_action_is_not_low(text):
 )
 def test_document_names(text, documents):
     assert rules(text)[0]["documents"] == documents
+
+
+@pytest.mark.parametrize(
+    "text,summary",
+    [
+        (
+            "Не можемо розглянути заяву без диплома. Надішліть його негайно.",
+            "Документи: диплом. Строк: якнайшвидше, точної дати немає.",
+        ),
+        (
+            "Надішліть квитанцію про оплату до 20.02.2027.",
+            "Документи: квитанція про оплату. Дедлайн минув: 20.02.2027.",
+        ),
+        ("Дайте відповідь до 5 березня.", "Дайте відповідь до 5 березня."),
+    ],
+)
+def test_summary_after_human_review(text, summary):
+    """Зауваження рецензентки: зайвий документ, втрачене «якнайшвидше», повторена дата."""
+    assert rules(text)[0]["summary"] == summary
