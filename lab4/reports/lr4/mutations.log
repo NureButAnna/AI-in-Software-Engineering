@@ -1,5 +1,5 @@
-Навмисні зміни app/triage.py; python -m pytest -q --tb=no tests/test_lr4_triage.py
-M1. Резервна порада завжди other/low: 58 failed, 37 passed, 1 warning in 18.09s
-M2. Резервна порада без дедлайну: 19 failed, 76 passed, 1 warning in 17.88s
-M3. Межа 14 днів без останнього дня: 1 failed, 94 passed, 1 warning in 17.62s
-M4. Другий запит агента дозволяє lookup_card: 1 failed, 94 passed, 1 warning in 17.95s
+Навмисні зміни app/triage.py (правила v4); python -m pytest -q --tb=no tests/test_lr4_triage.py
+M1. Резервна порада завжди other/low: 58 failed, 41 passed, 1 warning in 21.28s
+M2. Резервна порада без дедлайну: 19 failed, 80 passed, 1 warning in 21.35s
+M3. Межа 14 днів без останнього дня: 1 failed, 98 passed, 1 warning in 21.95s
+M4. Другий запит агента дозволяє lookup_card: 1 failed, 98 passed, 1 warning in 22.65s

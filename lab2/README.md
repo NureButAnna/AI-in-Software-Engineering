@@ -1,14 +1,12 @@
 # PaperTrail — бекенд (ЛР2)
 
-**Оновлення контракту:** після зміни ЛР1 за D-05 і R-18 реалізація та тести
-оновлені; попередні результати в `docs/lab-02.md` є історичними.
-[Актуальний текстовий звіт](docs/lab-02.txt) · [Виправлення після рев’ю](docs/review-corrections.md).
+[Звіт](docs/lab-02.txt) · [Рев’ю](docs/human-review.md) · [Крок 0](docs/skill-step0.md) · [AI-журнал](docs/ai-log.md)
 
 Локальний REST-сервіс (FastAPI + SQLite) за специфікацією ЛР1: `../lab1/docs/` (вимоги, контракт даних, `api-contract.md`).
 Реалізовано **9 маршрутів** ЛР1 і технічний `GET /health`. Маршрути для задач, документів, файлів, установ і нагадувань
 (реєстр API §5) та FR-08 у цій роботі **не реалізуються**. Сервіс призначений для локального запуску.
 
-**Версія Python:** потрібен Python 3.11 або новіший (зафіксовані залежності не встановлюються на 3.10); історично перевірено на Python 3.13.18 (Linux), після рев’ю — на Python 3.12.16 із зафіксованих залежностей. Погодьте в команді єдину версію.
+**Версія Python:** потрібен Python 3.11 або новіший (зафіксовані залежності не встановлюються на 3.10); перевірено на Python 3.13 (Windows 11 і Linux) із зафіксованих залежностей.
 
 ## Чисте встановлення і запуск
 
@@ -65,7 +63,7 @@ curl -s "$B/dashboard?today=2026-11-24" -H "Authorization: Bearer $TOKEN"
 lab2/app/        main.py (create_app), routes.py, schemas.py, services.py, models.py, database.py,
                  security.py, sorting.py, predicates.py, errors.py
 lab2/tests/      conftest.py + тести за зрізами
-lab2/docs/       lab-02.md (звіт), experiment-lr2.csv, ai-log.md, traceability.csv
+lab2/docs/       lab-02.txt (звіт), experiment-lr2.csv, ai-log.md, traceability.csv
 ```
 
 ## Навчальні обмеження та рішення, яких немає в ЛР1
@@ -77,10 +75,7 @@ lab2/docs/       lab-02.md (звіт), experiment-lr2.csv, ai-log.md, traceabili
   email 254, пароль 8–128 символів після обрізання крайніх пробілів. Див. застереження щодо попередніх хешів у звіті.
 - AI-витягування (ЛР4), файли документів, задачі, установи, нагадування (CRUD) — поза межами ЛР2.
 
-## Перевірка після зовнішнього рев’ю
+## Результат перевірок
 
-20 нових регресій: до виправлення 14 failed / 6 passed; після 20 passed.
-Повний прогін після них: 490 passed; після рев’ю картки 1 (AC-02.4): 491 passed;
-поточний набір: 547 passed, 1 warning. Ruff: All checks passed. Останні виправлення — у [lab-02.txt](docs/lab-02.txt), розділ 4.
-Подробиці виправлень — у [review-corrections.md](docs/review-corrections.md), перевірка
-вибору Skill — у [skill-step0.md](docs/skill-step0.md), рев’ю — у [human-review.md](docs/human-review.md).
+547 passed, 1 warning; Ruff: All checks passed. Рев’ю — у [human-review.md](docs/human-review.md), перевірка вибору
+Skill — у [skill-step0.md](docs/skill-step0.md). Початковий протокол і перелік перших виправлень — у [docs/history](docs/history/).
