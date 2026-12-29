@@ -4,34 +4,69 @@
     "summary": "Університет отримав вашу заяву від 20 лютого 2027 року. Наразі від вас нічого не потрібно.",
     "source": "rule_based",
     "length": 90,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "повністю повторює лист",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "PT-05",
     "summary": "Документи: квитанція. Дедлайн: 25.02.2027.",
     "source": "rule_based",
     "length": 42,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "ні",
+      "supported": "ні",
+      "disputed_fragment": "незрозуміло яка квитанція",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "PT-07",
     "summary": "Документи: лист про зарахування. Дедлайн: 15.05.2027.",
     "source": "rule_based",
     "length": 53,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "PT-09",
     "summary": "Документи: анкета, довідка про доходи. Строк у листі не вказано.",
     "source": "rule_based",
     "length": 64,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "ні",
+      "supported": "ні",
+      "disputed_fragment": "незрозуміло, які документи: анкету та довідку чи лише довідку. Строк: якнайшвидше",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "PT-20",
     "summary": "Суд вимагає подати відзив до 5 березня. У разі пропуску строку справу розглянуть без вас. Дедлайн: 05.03.2027.",
     "source": "rule_based",
     "length": 110,
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "звідкись з'явився дедлайн, хоча в листі його не було.",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   }
 ]

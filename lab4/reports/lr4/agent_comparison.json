@@ -39,7 +39,7 @@
     "retrieved_card_ids": [
       "C-UNIVERSITY"
     ],
-    "latency_ms": 0.1765,
+    "latency_ms": 0.1804,
     "provider_calls": 1,
     "raw_valid": true,
     "valid_responses": 1,
@@ -57,8 +57,8 @@
       "title": "Навчальний лист",
       "status": "IN_REVIEW",
       "deadline": "2027-06-01",
-      "created_at": "2026-12-29T10:46:13Z",
-      "updated_at": "2026-12-29T10:46:13Z",
+      "created_at": "2026-12-29T10:57:39Z",
+      "updated_at": "2026-12-29T10:57:39Z",
       "tasks": [
         {
           "id": 1,
@@ -111,7 +111,7 @@
     "error_code": null,
     "needs_review": true,
     "retrieved_card_ids": [],
-    "latency_ms": 0.093,
+    "latency_ms": 0.1064,
     "provider_calls": 1,
     "raw_valid": true,
     "valid_responses": 1,
@@ -129,8 +129,8 @@
       "title": "Навчальний лист",
       "status": "IN_REVIEW",
       "deadline": "2027-06-01",
-      "created_at": "2026-12-29T10:46:13Z",
-      "updated_at": "2026-12-29T10:46:13Z",
+      "created_at": "2026-12-29T10:57:40Z",
+      "updated_at": "2026-12-29T10:57:40Z",
       "tasks": [
         {
           "id": 1,
@@ -186,7 +186,7 @@
       "C-UNIVERSITY",
       "C-VISA"
     ],
-    "latency_ms": 0.2009,
+    "latency_ms": 0.2297,
     "provider_calls": 1,
     "raw_valid": true,
     "valid_responses": 1,
@@ -205,8 +205,8 @@
       "title": "Навчальний лист",
       "status": "IN_REVIEW",
       "deadline": "2027-06-01",
-      "created_at": "2026-12-29T10:46:13Z",
-      "updated_at": "2026-12-29T10:46:13Z",
+      "created_at": "2026-12-29T10:57:40Z",
+      "updated_at": "2026-12-29T10:57:40Z",
       "tasks": [
         {
           "id": 1,
@@ -261,7 +261,7 @@
     "retrieved_card_ids": [
       "C-VISA"
     ],
-    "latency_ms": 0.1213,
+    "latency_ms": 0.1404,
     "provider_calls": 2,
     "raw_valid": true,
     "valid_responses": 2,
@@ -281,8 +281,8 @@
       "title": "Навчальний лист",
       "status": "IN_REVIEW",
       "deadline": "2027-06-01",
-      "created_at": "2026-12-29T10:46:13Z",
-      "updated_at": "2026-12-29T10:46:13Z",
+      "created_at": "2026-12-29T10:57:40Z",
+      "updated_at": "2026-12-29T10:57:40Z",
       "tasks": [
         {
           "id": 1,
