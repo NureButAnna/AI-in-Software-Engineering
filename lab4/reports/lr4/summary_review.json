@@ -7,7 +7,14 @@
       "length_ok": true,
       "is_extract": true
     },
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "ні",
+      "supported": "так",
+      "disputed_fragment": "яка кнопка",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "TRI-07",
@@ -17,7 +24,14 @@
       "length_ok": true,
       "is_extract": true
     },
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "ні",
+      "supported": "так",
+      "disputed_fragment": "втрата даних???",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "TRI-13",
@@ -27,7 +41,14 @@
       "length_ok": true,
       "is_extract": true
     },
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "так",
+      "supported": "так",
+      "disputed_fragment": "немає",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "TRI-18",
@@ -37,7 +58,14 @@
       "length_ok": true,
       "is_extract": true
     },
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "ні",
+      "supported": "так",
+      "disputed_fragment": "як саме некоректно",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   },
   {
     "id": "TRI-19",
@@ -47,6 +75,13 @@
       "length_ok": true,
       "is_extract": true
     },
-    "human": "не оцінено"
+    "human": {
+      "ukrainian": "так",
+      "essence": "частково",
+      "supported": "так",
+      "disputed_fragment": "який обхідний шлях",
+      "reviewer": "Бут А.Ю.",
+      "date": "2026-12-29"
+    }
   }
 ]
